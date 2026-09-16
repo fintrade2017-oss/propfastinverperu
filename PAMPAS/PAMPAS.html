@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Hidroeléctrico Pampas Verdes | Pampas Verdes Hydroelectric Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .presentation-container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slide {
+            padding: 40px;
+            display: none;
+            min-height: 500px;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #3498db;
+        }
+        
+        h2 {
+            color: #3498db;
+            font-size: 1.8rem;
+            margin: 20px 0 15px;
+        }
+        
+        h3 {
+            color: #2980b9;
+            font-size: 1.4rem;
+            margin: 15px 0 10px;
+        }
+        
+        p, li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background: #e8f4fc;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-top: 1px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+        
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .slide-counter {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        
+        .project-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .project-logo img {
+            max-width: 200px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .links-section {
+            margin-top: 30px;
+        }
+        
+        .link-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .link-item:hover {
+            background: #e8f4fc;
+            transform: translateX(5px);
+        }
+        
+        .link-item a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .link-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .link-icon {
+            color: #3498db;
+            font-size: 1.2rem;
+        }
+        
+        .language-toggle {
+            background: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .language-toggle:hover {
+            background: #27ae60;
+        }
+        
+        .print-button {
+            background: #e74c3c;
+        }
+        
+        .print-button:hover {
+            background: #c0392b;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        /* Estilos para el cambio de idioma - CORREGIDO */
+        .lang-es {
+            display: block;
+        }
+        
+        .lang-en {
+            display: none;
+        }
+        
+        body.lang-en .lang-es {
+            display: none !important;
+        }
+        
+        body.lang-en .lang-en {
+            display: block !important;
+        }
+        
+        .consortium-distribution {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .pie-chart {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #3498db 0% 90%,
+                #e74c3c 90% 100%
+            );
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pie-chart::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .pie-chart-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .pie-chart-center .percentage {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .pie-chart-center .label {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        
+        .distribution-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .legend-color.investor {
+            background: #3498db;
+        }
+        
+        .legend-color.government {
+            background: #e74c3c;
+        }
+        
+        .legend-text {
+            font-size: 1.1rem;
+        }
+        
+        .legend-text strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .company-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .company-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .company-country {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .company-specialty {
+            color: #3498db;
+            font-size: 0.95rem;
+        }
+        
+        .guarantees-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .guarantees-table th, .guarantees-table td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .guarantees-table th {
+            background: #3498db;
+            color: white;
+        }
+        
+        .guarantees-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .financial-instruments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .instrument-card {
+            flex: 1;
+            min-width: 200px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .instrument-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .instrument-description {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .navigation {
+                padding: 12px 25px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            button {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .consortium-distribution {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .financial-instruments {
+                flex-direction: column;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .presentation-container {
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+            }
+            
+            .slide {
+                page-break-after: always;
+                display: block !important;
+                min-height: auto;
+                padding: 20px;
+            }
+            
+            .slide:last-child {
+                page-break-after: avoid;
+            }
+            
+            .navigation, .copyright {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            p, li {
+                font-size: 1rem;
+            }
+            
+            .video-container {
+                display: none;
+            }
+            
+            .stats-container {
+                flex-direction: row;
+                flex-wrap: nowrap;
+            }
+            
+            .stat-box {
+                min-width: 120px;
+                padding: 15px 10px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .consortium-distribution {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            
+            .company-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Diapositiva 1: Portada -->
+        <div class="slide active">
+            <div class="project-logo">
+                <img src="https://z-cdn-media.chatglm.cn/files/1d56becc-0ad5-4028-9011-0544c8ba3172_logo%20propfastinvest%20azul.png?auth_key=1793346667-c6a2c174e8924bd99d9ea5e9bf416bf3-0-b773d1d68050cc90a354e6973b56d3b5" alt="Propfastinvest Group Ltd.">
+            </div>
+            <h1>
+                <span class="lang-es">Proyecto Hidroeléctrico Pampas Verdes</span>
+                <span class="lang-en">Pampas Verdes Hydroelectric Project</span>
+            </h1>
+            <div class="highlight">
+                <p class="lang-es">El primer megaproyecto regional del Perú que transformará 200,000 hectáreas de tierra eriaza en áreas productivas y generará más de 600 MW de energía limpia.</p>
+                <p class="lang-en">The first regional megaproject in Peru that will transform 200,000 hectares of wasteland into productive areas and generate more than 600 MW of clean energy.</p>
+            </div>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">200K</div>
+                    <div class="stat-label lang-es">Hectáreas irrigadas</div>
+                    <div class="stat-label lang-en">Irrigated hectares</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">600+</div>
+                    <div class="stat-label lang-es">MW de energía</div>
+                    <div class="stat-label lang-en">MW of energy</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">500K</div>
+                    <div class="stat-label lang-es">Empleos creados</div>
+                    <div class="stat-label lang-en">Jobs created</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Diapositiva 2: Descripción general -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Proyecto Pampas Verdes</span>
+                <span class="lang-en">Pampas Verdes Project</span>
+            </h1>
+            <p class="lang-es">El Proyecto Hidroeléctrico Pampas Verdes es el primer megaproyecto regional en Perú que:</p>
+            <p class="lang-en">The Pampas Verdes Hydroelectric Project is the first regional megaproject in Peru that:</p>
+            <ul>
+                <li class="lang-es">Irrigará 200,000 hectáreas de tierra eriaza en las provincias peruanas de Nazca (Departamento de Ica) y Caravelí (Departamento de Arequipa)</li>
+                <li class="lang-en">Will irrigate 200,000 hectares of wasteland in the Peruvian provinces of Nazca (Department of Ica) and Caravelí (Department of Arequipa)</li>
+                <li class="lang-es">Generará más de 600 megavatios de electricidad para Ayacucho y el sur de Perú</li>
+                <li class="lang-en">Will generate more than 600 megawatts of electricity for Ayacucho and southern Peru</li>
+                <li class="lang-es">Fue declarado de interés nacional y necesidad pública mediante el proyecto de ley 7339-2015</li>
+                <li class="lang-en">Was declared of national interest and public necessity through bill 7339-2015</li>
+            </ul>
+            <div class="highlight">
+                <p class="lang-es"><strong>Área de influencia:</strong> Incluye la provincia de Ica de Nazca (distritos de Nazca, Marcona y Vista Alegre) y la provincia de Arequipa de Caravelí (distritos de Acarí, Bella Unión y Lomas).</p>
+                <p class="lang-en"><strong>Area of influence:</strong> Includes the Ica province of Nazca (districts of Nazca, Marcona and Vista Alegre) and the Arequipa province of Caravelí (districts of Acarí, Bella Unión and Lomas).</p>
+            </div>
+        </div>
+        
+        <!-- Diapositiva 3: Detalles técnicos -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Detalles del Megaproyecto</span>
+                <span class="lang-en">Megaproject Details</span>
+            </h1>
+            <p class="lang-es">El megaproyecto consiste en:</p>
+            <p class="lang-en">The megaproject consists of:</p>
+            <ul>
+                <li class="lang-es">Represar los ríos Caracha y Urubamba, afluentes del río Pampas, en la provincia de Huanca Sancos (Ayacucho)</li>
+                <li class="lang-en">Damming the Caracha and Urubamba rivers, tributaries of the Pampas River, in the province of Huanca Sancos (Ayacucho)</li>
+                <li class="lang-es">Crear dos embalses conectados por dos túneles de 46 kilómetros</li>
+                <li class="lang-en">Creating two reservoirs connected by two 46-kilometer tunnels</li>
+                <li class="lang-es">Transferir 60 metros cúbicos por segundo desde la cuenca del Atlántico a la cuenca del Pacífico</li>
+                <li class="lang-en">Transferring 60 cubic meters per second from the Atlantic basin to the Pacific basin</li>
+            </ul>
+            <h2>
+                <span class="lang-es">Impacto económico y social</span>
+                <span class="lang-en">Economic and Social Impact</span>
+            </h2>
+            <ul>
+                <li class="lang-es">Generará más de 8,000 empleos directos</li>
+                <li class="lang-en">Will generate more than 8,000 direct jobs</li>
+                <li class="lang-es">Empleará a más de 500,000 personas en actividades agrícolas</li>
+                <li class="lang-en">Will employ more than 500,000 people in agricultural activity</li>
+                <li class="lang-es">Promoverá el desarrollo de agroindustria y agroexportación</li>
+                <li class="lang-en">Will promote the development of agroindustry and agroexportation</li>
+                <li class="lang-es">Utilizará el puerto de San Juan de Marcona (futuro megapuerto de Perú) para envíos y exportaciones</li>
+                <li class="lang-en">Will use the port of San Juan de Marcona (future megaport of Peru) for shipping and exports</li>
+            </ul>
+        </div>
+        
+        <!-- Diapositiva 4: Beneficios y desafíos -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Beneficios y Desafíos</span>
+                <span class="lang-en">Benefits and Challenges</span>
+            </h1>
+            <h2>
+                <span class="lang-es">Beneficios principales</span>
+                <span class="lang-en">Main Benefits</span>
+            </h2>
+            <ul>
+                <li class="lang-es">Finalizará con la escasez de agua potable en Nazca, Marcona, Acarí, Bella Unión y Lomas</li>
+                <li class="lang-en">Will end the shortage of drinking water in Nazca, Marcona, Acarí, Bella Unión and Lomas</li>
+                <li class="lang-es">Ampliará la cobertura energética a todo el sur de Perú, especialmente al departamento de Ayacucho</li>
+                <li class="lang-en">Will extend energy coverage to all of southern Peru, especially to the department of Ayacucho</li>
+                <li class="lang-es">Desarrollará cultivos de pimentón, espárragos, uvas de mesa, cebollas blancas, algodón, entre otros</li>
+                <li class="lang-en">Will develop crops of paprika, asparagus, table grapes, white onions, cotton, among others</li>
+            </ul>
+            <h2>
+                <span class="lang-es">Desafíos</span>
+                <span class="lang-en">Challenges</span>
+            </h2>
+            <div class="highlight">
+                <p class="lang-es">Representantes y autoridades del departamento de Ayacucho y la provincia de Huanca Sancos han expresado su descontento, ya que el proyecto afectaría grandes áreas de tierras de cultivo y pastoreo.</p>
+                <p class="lang-en">Representatives and authorities of the department of Ayacucho and the province of Huanca Sancos have expressed their discontent, as the project would affect large areas of crop and pasture lands.</p>
+            </div>
+        </div>
+        
+        <!-- Diapositiva 5: Inversión y empleo -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Inversión y Desarrollo</span>
+                <span class="lang-en">Investment and Development</span>
+            </h1>
+            <ul>
+                <li class="lang-es">Desarrollado por Electropampas, empresa con capital suizo y finlandés</li>
+                <li class="lang-en">Developed by Electropampas, a company with Swiss and Finnish capital</li>
+                <li class="lang-es">Se estima una inversión de más de 2.5 mil millones de dólares</li>
+                <li class="lang-en">Estimated investment of more than 2.5 billion dollars</li>
+                <li class="lang-es">Creará aproximadamente 500,000 nuevos empleos (15,000 directos durante la construcción)</li>
+                <li class="lang-en">Will create approximately 500,000 new jobs (15,000 direct during construction phase)</li>
+                <li class="lang-es">Contribuirá con 2,000 millones de dólares adicionales anuales a la economía peruana</li>
+                <li class="lang-en">Will contribute an additional 2,000 million dollars annually to Peru's economy</li>
+                <li class="lang-es">Fortalecerá significativamente la región donde se construirá</li>
+                <li class="lang-en">Will greatly strengthen the region where it will be built</li>
+            </ul>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">2.5B</div>
+                    <div class="stat-label lang-es">USD de inversión</div>
+                    <div class="stat-label lang-en">USD investment</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">2B</div>
+                    <div class="stat-label lang-es">USD anuales</div>
+                    <div class="stat-label lang-en">USD annually</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">15K</div>
+                    <div class="stat-label lang-es">Empleos directos</div>
+                    <div class="stat-label lang-en">Direct jobs</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Diapositiva 6: Propuesta de inversión -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Propuesta de Inversión</span>
+                <span class="lang-en">Investment Proposal</span>
+            </h1>
+            <ul>
+                <li class="lang-es"><strong>Inversión máxima:</strong> 7 mil millones USD</li>
+                <li class="lang-en"><strong>Maximum investment:</strong> 7 billion USD</li>
+                <li class="lang-es"><strong>Construcción:</strong> 4 presas hidráulicas y canales de irrigación</li>
+                <li class="lang-en"><strong>Construction:</strong> 4 hydraulic dams and irrigation canals</li>
+                <li class="lang-es"><strong>Obtención:</strong> 200,000 hectáreas de irrigación</li>
+                <li class="lang-en"><strong>Obtaining:</strong> 200,000 hectares of irrigation</li>
+                <li class="lang-es"><strong>Plazo estimado:</strong> 7-8 años para la ejecución total del proyecto</li>
+                <li class="lang-en"><strong>Estimated term:</strong> 7-8 years for the total execution of the project</li>
+            </ul>
+            <h2>
+                <span class="lang-es">Retorno de inversión</span>
+                <span class="lang-en">Return on Investment</span>
+            </h2>
+            <ul>
+                <li class="lang-es">PPA de más de 100 USD/MW con producción máxima de 2,524 MW</li>
+                <li class="lang-en">PPA of more than 100 USD/MW with maximum production of 2,524 MW</li>
+                <li class="lang-es">Período de explotación de 25/30 años</li>
+                <li class="lang-en">Exploitation period of 25/30 years</li>
+                <li class="lang-es">Explotación de tierras irrigadas o venta a terceros</li>
+                <li class="lang-en">Exploitation of irrigated lands or sale to third parties</li>
+            </ul>
+        </div>
+        
+        <!-- Diapositiva 7: Consorcio de inversión (ACTUALIZADA) -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Consorcio de Inversión</span>
+                <span class="lang-en">Investment Consortium</span>
+            </h1>
+            <p class="lang-es">Se debe crear un consorcio entre el inversor que aportará los fondos y el Gobierno o Administración del Perú.</p>
+            <p class="lang-en">An investment consortium should be created between the investor who will provide the funds and the Government or Administration of Peru.</p>
+            
+            <div class="consortium-distribution">
+                <div class="pie-chart">
+                    <div class="pie-chart-center">
+                        <div class="percentage">90%</div>
+                        <div class="label lang-es">Inversor</div>
+                        <div class="label lang-en">Investor</div>
+                    </div>
+                </div>
+                
+                <div class="distribution-legend">
+                    <div class="legend-item">
+                        <div class="legend-color investor"></div>
+                        <div class="legend-text">
+                            <strong>90%</strong>
+                            <span class="lang-es">Propfastinvest Group Ltd. (Inversor)</span>
+                            <span class="lang-en">Propfastinvest Group Ltd. (Investor)</span>
+                        </div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color government"></div>
+                        <div class="legend-text">
+                            <strong>10%</strong>
+                            <span class="lang-es">Gobierno o Administración del Perú</span>
+                            <span class="lang-en">Government or Administration of Peru</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p class="lang-es">El proyecto ha sido declarado prioritario por el Gobierno. Esta distribución garantiza la sostenibilidad del proyecto y el beneficio mutuo para todas las partes involucradas.</p>
+                <p class="lang-en">This project has been declared a priority by the Government. This distribution ensures the sustainability of the project and mutual benefit for all parties involved.</p>
+            </div>
+        </div>
+        
+        <!-- NUEVA Diapositiva 8: Empresas Internacionales para Ejecución en Llaves en Mano -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Empresas Internacionales para Ejecución en Llaves en Mano</span>
+                <span class="lang-en">International Companies for Turnkey Execution</span>
+            </h1>
+            <p class="lang-es">Para la ejecución del Proyecto Pampas Verdes en modalidad llaves en mano, se proponen las siguientes empresas internacionales de reconocido prestigio:</p>
+            <p class="lang-en">For the execution of the Pampas Verdes Project on a turnkey basis, the following internationally renowned companies are proposed:</p>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">Iberdrola</div>
+                    <div class="company-country">España</div>
+                    <div class="company-specialty">Energía renovable e infraestructuras hidráulicas</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">Enel Green Power</div>
+                    <div class="company-country">Italia</div>
+                    <div class="company-specialty">Proyectos hidroeléctricos a gran escala</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">Sinohydro</div>
+                    <div class="company-country">China</div>
+                    <div class="company-specialty">Construcción de presas y proyectos hidroeléctricos</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">Voith Hydro</div>
+                    <div class="company-country">Alemania</div>
+                    <div class="company-specialty">Tecnología hidroeléctrica y equipamiento</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">GE Renewable Energy</div>
+                    <div class="company-country">Estados Unidos</div>
+                    <div class="company-specialty">Soluciones integrales en energía hidroeléctrica</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">Andritz Hydro</div>
+                    <div class="company-country">Austria</div>
+                    <div class="company-specialty">Equipamiento y construcción de centrales hidroeléctricas</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">Strabag</div>
+                    <div class="company-country">Austria</div>
+                    <div class="company-specialty">Construcción de infraestructuras complejas</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">Odebrecht</div>
+                    <div class="company-country">Brasil</div>
+                    <div class="company-specialty">Ingeniería y construcción de proyectos hidráulicos</div>
+                </div>
+                <div class="company-card">
+                    <div class="company-name">ACCIONA</div>
+                    <div class="company-country">España</div>
+                    <div class="company-specialty">Proyectos de infraestructuras y energía renovable</div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p class="lang-es">Estas empresas tienen experiencia demostrada en proyectos de magnitud similar y capacidad para ejecutar el proyecto en su totalidad, desde el diseño hasta la puesta en marcha.</p>
+                <p class="lang-en">These companies have proven experience in projects of similar magnitude and the capacity to execute the project in its entirety, from design to commissioning.</p>
+            </div>
+        </div>
+        
+        <!-- NUEVA Diapositiva 9: Garantías Durante la Ejecución -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Garantías Durante la Ejecución del Proyecto</span>
+                <span class="lang-en">Guarantees During Project Execution</span>
+            </h1>
+            <p class="lang-es">Durante la fase de ejecución del proyecto, se deben solicitar las siguientes garantías:</p>
+            <p class="lang-en">During the project execution phase, the following guarantees should be requested:</p>
+            
+            <table class="guarantees-table">
+                <thead>
+                    <tr>
+                        <th class="lang-es">Tipo de Garantía</th>
+                        <th class="lang-es">Monto / Porcentaje</th>
+                        <th class="lang-es">Objetivo</th>
+                        <th class="lang-en">Guarantee Type</th>
+                        <th class="lang-en">Amount / Percentage</th>
+                        <th class="lang-en">Objective</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="lang-es">Garantía de cumplimiento</td>
+                        <td class="lang-es">10% del valor del contrato</td>
+                        <td class="lang-es">Asegurar el cumplimiento del contrato</td>
+                        <td class="lang-en">Performance guarantee</td>
+                        <td class="lang-en">10% of contract value</td>
+                        <td class="lang-en">Ensure contract compliance</td>
+                    </tr>
+                    <tr>
+                        <td class="lang-es">Garantía de anticipo</td>
+                        <td class="lang-es">20-30% del anticipo recibido</td>
+                        <td class="lang-es">Protección del anticipo financiero</td>
+                        <td class="lang-en">Advance payment guarantee</td>
+                        <td class="lang-en">20-30% of advance received</td>
+                        <td class="lang-en">Protection of financial advance</td>
+                    </tr>
+                    <tr>
+                        <td class="lang-es">Garantía de fiel cumplimiento</td>
+                        <td class="lang-es">5-10% del valor del contrato</td>
+                        <td class="lang-es">Asegurar la ejecución según especificaciones</td>
+                        <td class="lang-en">Fidelity compliance guarantee</td>
+                        <td class="lang-en">5-10% of contract value</td>
+                        <td class="lang-en">Ensure execution according to specifications</td>
+                    </tr>
+                    <tr>
+                        <td class="lang-es">Garantía de calidad</td>
+                        <td class="lang-es">3-5% del valor del contrato</td>
+                        <td class="lang-es">Cubrir defectos o vicios ocultos</td>
+                        <td class="lang-en">Quality guarantee</td>
+                        <td class="lang-en">3-5% of contract value</td>
+                        <td class="lang-en">Cover defects or hidden flaws</td>
+                    </tr>
+                    <tr>
+                        <td class="lang-es">Garantía de correcta inversión</td>
+                        <td class="lang-es">100% de los fondos recibidos</td>
+                        <td class="lang-es">Asegurar la correcta utilización de los fondos</td>
+                        <td class="lang-en">Correct investment guarantee</td>
+                        <td class="lang-en">100% of funds received</td>
+                        <td class="lang-en">Ensure proper use of funds</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="highlight">
+                <p class="lang-es">Estas garantías deben ser emitidas por entidades financieras de primer nivel y mantenerse vigentes durante toda la fase de ejecución del proyecto.</p>
+                <p class="lang-en">These guarantees must be issued by top-tier financial institutions and remain in effect throughout the entire project execution phase.</p>
+            </div>
+        </div>
+        
+        <!-- NUEVA Diapositiva 10: Garantías Post-Entrega (10 años) -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Garantías Post-Entrega (10 años)</span>
+                <span class="lang-en">Post-Delivery Guarantees (10 years)</span>
+            </h1>
+            <p class="lang-es">Tras la entrega del proyecto en llaves en mano, las empresas contratistas deben proporcionar las siguientes garantías por un mínimo de 10 años:</p>
+            <p class="lang-en">After the turnkey delivery of the project, the contracting companies must provide the following guarantees for a minimum of 10 years:</p>
+            
+            <h3 class="lang-es">Garantías Técnicas</h3>
+            <h3 class="lang-en">Technical Guarantees</h3>
+            <ul>
+                <li class="lang-es"><strong>Garantía de estructura:</strong> 10 años para todas las estructuras civiles (presas, túneles, edificios)</li>
+                <li class="lang-en"><strong>Structure guarantee:</strong> 10 years for all civil structures (dams, tunnels, buildings)</li>
+                <li class="lang-es"><strong>Garantía de equipos:</strong> 5 años para equipos electromecánicos, con opción de extensión a 10 años</li>
+                <li class="lang-en"><strong>Equipment guarantee:</strong> 5 years for electromechanical equipment, with option to extend to 10 years</li>
+                <li class="lang-es"><strong>Garantía de rendimiento:</strong> 10 años asegurando la producción mínima de energía contratada</li>
+                <li class="lang-en"><strong>Performance guarantee:</strong> 10 years ensuring the minimum contracted energy production</li>
+                <li class="lang-es"><strong>Garantía de impermeabilización:</strong> 10 años para todas las superficies impermeabilizadas</li>
+                <li class="lang-en"><strong>Waterproofing guarantee:</strong> 10 years for all waterproofed surfaces</li>
+            </ul>
+            
+            <h3 class="lang-es">Garantías Financieras</h3>
+            <h3 class="lang-en">Financial Guarantees</h3>
+            <ul>
+                <li class="lang-es"><strong>Garantía de mantenimiento:</strong> 5% del valor del contrato para cubrir reparaciones mayores</li>
+                <li class="lang-en"><strong>Maintenance guarantee:</strong> 5% of contract value to cover major repairs</li>
+                <li class="lang-es"><strong>Garantía de repuestos:</strong> Disponibilidad de repuestos críticos por 10 años</li>
+                <li class="lang-en"><strong>Spare parts guarantee:</strong> Availability of critical spare parts for 10 years</li>
+                <li class="lang-es"><strong>Garantía de operación:</strong> Formación y soporte técnico continuo durante 10 años</li>
+                <li class="lang-en"><strong>Operation guarantee:</strong> Continuous training and technical support for 10 years</li>
+            </ul>
+            
+            <div class="highlight">
+                <p class="lang-es">Estas garantías deben estar respaldadas por pólizas de seguros internacionales y fondos de reserva específicos para el proyecto.</p>
+                <p class="lang-en">These guarantees must be backed by international insurance policies and specific reserve funds for the project.</p>
+            </div>
+        </div>
+        
+        <!-- NUEVA Diapositiva 11: Instrumentos Financieros para Cobertura de Riesgos -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Instrumentos Financieros para Cobertura de Riesgos</span>
+                <span class="lang-en">Financial Instruments for Risk Coverage</span>
+            </h1>
+            <p class="lang-es">Para mitigar los riesgos asociados al proyecto, se recomienda utilizar los siguientes instrumentos financieros:</p>
+            <p class="lang-en">To mitigate the risks associated with the project, the following financial instruments are recommended:</p>
+            
+            <div class="financial-instruments">
+                <div class="instrument-card">
+                    <div class="instrument-title lang-es">Seguro de construcción</div>
+                    <div class="instrument-title lang-en">Construction insurance</div>
+                    <div class="instrument-description lang-es">Cubre riesgos durante la fase de construcción: accidentes, daños materiales, responsabilidad civil.</div>
+                    <div class="instrument-description lang-en">Covers risks during the construction phase: accidents, material damage, civil liability.</div>
+                </div>
+                
+                <div class="instrument-card">
+                    <div class="instrument-title lang-es">Seguro de maquinaria</div>
+                    <div class="instrument-title lang-en">Machinery insurance</div>
+                    <div class="instrument-description lang-es">Protege equipos y maquinaria contra daños, robos o fallos durante la construcción.</div>
+                    <div class="instrument-description lang-en">Protects equipment and machinery against damage, theft or failures during construction.</div>
+                </div>
+                
+                <div class="instrument-card">
+                    <div class="instrument-title lang-es">Bonos de garantía</div>
+                    <div class="instrument-title lang-en">Guarantee bonds</div>
+                    <div class="instrument-description lang-es">Garantizan el cumplimiento de obligaciones contractuales por parte del contratista.</div>
+                    <div class="instrument-description lang-en">Guarantee compliance with contractual obligations by the contractor.</div>
+                </div>
+                
+                <div class="instrument-card">
+                    <div class="instrument-title lang-es">Seguro de retraso en puesta en marcha</div>
+                    <div class="instrument-title lang-en">Delay in start-up insurance</div>
+                    <div class="instrument-description lang-es">Cubre pérdidas económicas por retrasos en la puesta en operación del proyecto.</div>
+                    <div class="instrument-description lang-en">Covers economic losses due to delays in the project's operational start-up.</div>
+                </div>
+                
+                <div class="instrument-card">
+                    <div class="instrument-title lang-es">Seguro de ingresos perdidos</div>
+                    <div class="instrument-title lang-en">Lost income insurance</div>
+                    <div class="instrument-description lang-es">Protección contra interrupciones en la generación de ingresos por fallos operativos.</div>
+                    <div class="instrument-description lang-en">Protection against interruptions in income generation due to operational failures.</div>
+                </div>
+                
+                <div class="instrument-card">
+                    <div class="instrument-title lang-es">Fondos de contingencia</div>
+                    <div class="instrument-title lang-en">Contingency funds</div>
+                    <div class="instrument-description lang-es">Reserva financiera (10-15% del presupuesto) para imprevistos y costos no anticipados.</div>
+                    <div class="instrument-description lang-en">Financial reserve (10-15% of budget) for unforeseen events and unanticipated costs.</div>
+                </div>
+            </div>
+            
+            <h3 class="lang-es">Coberturas Adicionales Recomendadas</h3>
+            <h3 class="lang-en">Additional Recommended Coverages</h3>
+            <ul>
+                <li class="lang-es"><strong>Seguro de responsabilidad ambiental:</strong> Cubre daños al medio ambiente durante la construcción y operación</li>
+                <li class="lang-en"><strong>Environmental liability insurance:</strong> Covers environmental damage during construction and operation</li>
+                <li class="lang-es"><strong>Seguro de terrorismo y sabotaje:</strong> Protección contra actos intencionados que afecten el proyecto</li>
+                <li class="lang-en"><strong>Terrorism and sabotage insurance:</strong> Protection against intentional acts affecting the project</li>
+                <li class="lang-es"><strong>Seguro de cambio climático:</strong> Cubre eventos climáticos extremos que puedan afectar la operación</li>
+                <li class="lang-en"><strong>Climate change insurance:</strong> Covers extreme weather events that may affect operation</li>
+            </ul>
+        </div>
+        
+        <!-- Diapositiva 12: Video 1 -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Video Explicativo del Proyecto</span>
+                <span class="lang-en">Project Explanation Video</span>
+            </h1>
+            <p class="lang-es">Conozca los detalles técnicos y el impacto del Proyecto Hidroeléctrico Pampas Verdes en este video explicativo:</p>
+            <p class="lang-en">Learn about the technical details and impact of the Pampas Verdes Hydroelectric Project in this explanatory video:</p>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" 
+                        title="Video explicativo del Proyecto Pampas Verdes" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+            <p class="lang-es">Este video muestra la ingeniería detrás del proyecto y sus beneficios para la región.</p>
+            <p class="lang-en">This video shows the engineering behind the project and its benefits for the region.</p>
+        </div>
+        
+        <!-- Diapositiva 13: Video 2 -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Testimonios y Opiniones</span>
+                <span class="lang-en">Testimonials and Opinions</span>
+            </h1>
+            <p class="lang-es">Escuche a expertos y autoridades sobre el impacto del Proyecto Pampas Verdes:</p>
+            <p class="lang-en">Listen to experts and authorities about the impact of the Pampas Verdes Project:</p>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" 
+                        title="Testimonios sobre el Proyecto Pampas Verdes" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+            <p class="lang-es">Diferentes perspectivas sobre cómo este proyecto transformará el sur de Perú.</p>
+            <p class="lang-en">Different perspectives on how this project will transform southern Peru.</p>
+        </div>
+        
+        <!-- Diapositiva 14: Enlaces y recursos -->
+        <div class="slide">
+            <h1>
+                <span class="lang-es">Recursos y Enlaces</span>
+                <span class="lang-en">Resources and Links</span>
+            </h1>
+            <div class="links-section">
+                <h2>
+                    <span class="lang-es">Publicaciones</span>
+                    <span class="lang-en">Publications</span>
+                </h2>
+                <div class="link-item">
+                    <span class="link-icon">📄</span>
+                    <a href="https://issuu.com/josep27/docs/revista_proyecto_pampas_verdes" target="_blank">
+                        <span class="lang-es">Revista Proyecto Pampas Verdes</span>
+                        <span class="lang-en">Pampas Verdes Project Magazine</span>
+                    </a>
+                </div>
+                <div class="link-item">
+                    <span class="link-icon">📄</span>
+                    <a href="https://issuu.com/josep27/docs/revista_proyecto_pampas_verdes" target="_blank">
+                        <span class="lang-es">Segunda Edición Revista Proyecto</span>
+                        <span class="lang-en">Second Edition Project Magazine</span>
+                    </a>
+                </div>
+                
+                <h2>
+                    <span class="lang-es">Información de la Empresa</span>
+                    <span class="lang-en">Company Information</span>
+                </h2>
+                <div class="link-item">
+                    <span class="link-icon">🏢</span>
+                    <a href="https://www.universidadperu.com/empresas/electropampas.php" target="_blank">
+                        <span class="lang-es">Perfil de Electropampas</span>
+                        <span class="lang-en">Electropampas Profile</span>
+                    </a>
+                </div>
+                <div class="link-item">
+                    <span class="link-icon">📊</span>
+                    <a href="https://www.datosperu.org/empresa-electropampas-sa-20504145311.php" target="_blank">
+                        <span class="lang-es">Datos de Electropampas SA</span>
+                        <span class="lang-en">Electropampas SA Data</span>
+                    </a>
+                </div>
+                
+                <h2>
+                    <span class="lang-es">Noticias Recientes</span>
+                    <span class="lang-en">Recent News</span>
+                </h2>
+                <div class="link-item">
+                    <span class="link-icon">📰</span>
+                    <a href="https://www.expreso.com.pe/economia/electropampas-responde-a-titular-del-midagri-angel-manero-no-ofrezca-el-proyecto-privado-pampas-verdes-a-otros-no-se-tome-esa-atribucion-ricardo-aste-electrowatts-ministerio-desarollo-agrario-noticia/1153448/" target="_blank">
+                        <span class="lang-es">Electropampas responde a MIDAGRI</span>
+                        <span class="lang-en">Electropampas responds to MIDAGRI</span>
+                    </a>
+                </div>
+            </div>
+            <div class="highlight">
+                <p class="lang-es">Para más información sobre el Proyecto Hidroeléctrico Pampas Verdes, visite los enlaces proporcionados o contacte directamente con Electropampas SA.</p>
+                <p class="lang-en">For more information about the Pampas Verdes Hydroelectric Project, visit the provided links or contact Electropampas SA directly.</p>
+            </div>
+        </div>
+        
+        <!-- Navegación -->
+        <div class="navigation">
+            <div class="nav-controls">
+                <button id="prevBtn" onclick="previousSlide()">
+                    <span>←</span> <span class="lang-es">Anterior</span><span class="lang-en">Previous</span>
+                </button>
+                <div class="slide-counter">
+                    <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
+                </div>
+                <button id="nextBtn" onclick="nextSlide()">
+                    <span class="lang-es">Siguiente</span><span class="lang-en">Next</span> <span>→</span>
+                </button>
+            </div>
+            <div class="nav-controls">
+                <button class="print-button" onclick="window.print()">
+                    <span>🖨️</span> <span class="lang-es">Imprimir</span><span class="lang-en">Print</span>
+                </button>
+                <button class="language-toggle" onclick="toggleLanguage()">
+                    <span>🌐</span> <span class="lang-es">English</span><span class="lang-en">Español</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="copyright">
+            © 2025 Propfastinvest Group Ltd. <span class="lang-es">Todos los derechos reservados.</span><span class="lang-en">All rights reserved.</span>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        // Actualizar contador total de diapositivas
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(index) {
+            // Ocultar todas las diapositivas
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Mostrar diapositiva actual
+            slides[index].classList.add('active');
+            
+            // Actualizar contador
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Actualizar estado de botones
+            document.getElementById('prevBtn').disabled = (index === 0);
+            document.getElementById('nextBtn').disabled = (index === totalSlides - 1);
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+        
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+        
+        function toggleLanguage() {
+            document.body.classList.toggle('lang-en');
+            
+            // Guardar preferencia en localStorage
+            const isEnglish = document.body.classList.contains('lang-en');
+            localStorage.setItem('language', isEnglish ? 'en' : 'es');
+            
+            // Forzar la actualización de todos los elementos con idioma
+            document.querySelectorAll('.lang-es, .lang-en').forEach(el => {
+                if (isEnglish) {
+                    if (el.classList.contains('lang-en')) {
+                        el.style.display = 'block';
+                    } else {
+                        el.style.display = 'none';
+                    }
+                } else {
+                    if (el.classList.contains('lang-es')) {
+                        el.style.display = 'block';
+                    } else {
+                        el.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        // Al cargar la página, verificar si hay una preferencia guardada
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLanguage = localStorage.getItem('language');
+            if (savedLanguage === 'en') {
+                document.body.classList.add('lang-en');
+                // Forzar la visualización inicial en inglés
+                document.querySelectorAll('.lang-es').forEach(el => {
+                    el.style.display = 'none';
+                });
+                document.querySelectorAll('.lang-en').forEach(el => {
+                    el.style.display = 'block';
+                });
+            }
+        });
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        
+        // Inicializar primera diapositiva
+        showSlide(0);
+    </script>
+</body>
+</html>

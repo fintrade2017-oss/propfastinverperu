@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olmos Irrigation and Hydroelectric Projects - Phase 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            background-color: #0c4b6e;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .logo {
+            max-height: 100px;
+            margin-bottom: 15px;
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .section-title {
+            color: #0c4b6e;
+            border-bottom: 2px solid #0c4b6e;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .project-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .footer {
+            background-color: #0c4b6e;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+        .invitation-letter {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0c4b6e;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .budget-highlight {
+            background-color: #e8f4fc;
+            border: 2px solid #0c4b6e;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: #0c4b6e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .print-button:hover {
+            background-color: #0a3a57;
+            transform: scale(1.1);
+        }
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .header {
+                background-color: #0c4b6e !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+            .project-image {
+                max-width: 80%;
+                margin: 0 auto;
+                display: block;
+            }
+        }
+        .image-error {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border: 1px dashed #ccc;
+            color: #666;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()" title="Print Presentation">
+        <i class="fas fa-print"></i>
+    </button>
+
+    <div class="container-fluid">
+        <div class="header">
+            <!-- MODIFICACIÓN: Ahora usa el archivo local 'logo.png' -->
+            <img src="logo.png" alt="Company Logo" class="logo">
+            <h1>EXECUTIVE SUMMARY FOR PRIVATE INITIATIVE</h1>
+            <h2>Olmos Irrigation and Hydroelectric Projects - Phase 2</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section">
+                    <h3 class="section-title">INTRODUCTION</h3>
+                    <p>The Olmos Project, from the mid-1970s until 1982, the project studies were carried out through an agreement between Peru and the USSR.</p>
+                    <p>The main objective is the hydroelectric development of the rivers included in the project, with the purpose of meeting the country's growing energy demand. This will also lead to the expansion of the agricultural frontier through improved irrigation and the expansion of cultivated land.</p>
+                    <p>More than 30 years passed before the project was resumed, changing the project conditions, which established two phases.</p>
+                    <p>The first phase, which was executed and awarded in 2004, granted the concession for the execution of works for the transfer component of the project. This consisted of drilling the 19.3 km trans-Andean tunnel with a final diameter of 4.80 m and constructing the Limón dam (which is a diversion dam), partially built to a height of 43 m. It has a total reservoir volume of 44 MM3, of which 14 MM3 are considered for sedimentation (over 20 years, although other studies consider 6 years), meaning a usable volume of 30 MM3. The annual water mass of the dam reaches approximately 800 MM3 (on average). It should be noted that for the next stage, its final height will be approximately 85 m, with a volume of 191 MM3, of which 80 MM3 are reserved for sedimentation (over 50 years), leaving a usable volume of 111 MM3.</p>
+                    <p>The first phase encompassed 43,500 hectares, including rehabilitation and agricultural development works. Of these, 38,000 hectares were developed and 23,000 hectares were irrigated.</p>
+                    
+                    <div class="text-center">
+                        <img src="BENEFICIARIOS.png" alt="Project Development Map" class="project-image">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">OLMOS IRRIGATION AND HYDROELECTRIC PROJECT TO BE FINANCED AND EXECUTED: 2ND PHASE</h3>
+                    
+                    <h4>AIM</h4>
+                    <p>To irrigate 33,000 net hectares of crops under mechanized irrigation in the Olmos and Cascajal Valleys. Of which 27,000 hectares belong to the state (Lambayeque Regional Government) Valle Nuevo and 5,000 hectares to the peasant communities of Olmos and Cascajal; To increase electricity generation through Hydroelectric Plant (HP) No. 1 and create favorable conditions for investment in the future concession of HP No. 2.</p>
+                    
+                    <h4>LOCATION</h4>
+                    <p><strong>Department:</strong> Cajamarca and Lambayeque<br>
+                    <strong>Province:</strong> San Ignacio and Lambayeque<br>
+                    <strong>District:</strong> Tabaconas and Olmos</p>
+                    
+                    <h4>PROJECT DESCRIPTION</h4>
+                    <p>The project consists of taking advantage of the waters of the Tabaconas river, by diverting its waters from the 1800 m above sea level, towards the Huancabamba river, through the Tabaconas, Manchara and Shumaya tunnels, to develop an additional 33,000 net hectares (new valley and in the valleys of Olmos and Cascajal).</p>
+                    
+                    <div class="text-center">
+                        <img src="BENEFICIARIOS.png" alt="Project Beneficiaries Map" class="project-image">
+                    </div>
+                    
+                    <p>The development of Phase II will favor the conditions for the promotion of the Second Stage of the Olmos Project, consisting of the transfer of water from the Chunchuca and Chotano rivers, for which there are feasibility studies prepared by Soviet consulting companies.</p>
+                    
+                    <p><strong>Potential demand (hm³):</strong> Considering that there will be 27,000 net hectares for the new valley, and 6,000 new hectares for the old valleys of Cascajal (5,000 ha) and Olmos (1,000 ha), with an irrigation module of 12,000 m³, and the water for domestic use, the potential demand will be 470 hm³, which includes the 396 hm³ for irrigation.</p>
+                    
+                    <h4>MODALITY OF PRIVATE INVESTMENT PARTICIPATION</h4>
+                    <p>Public-private partnership (PPP), through self-financed private initiative or other modality.</p>
+                    
+                    <h4>ESTIMATED INVESTMENT AMOUNT</h4>
+                    <p>The estimated investment amount, at reference values (1st and 2nd part of the 2nd phase) is 1,851,104,500 million US dollars. Considering that in a definitive study the reference value may be increased by up to 20%.</p>
+                    
+                    <div class="budget-highlight">
+                        The budget for the execution of the 2nd phase of the project will be two thousand nine hundred ninety million dollars.
+                    </div>
+                    
+                    <h4>INVESTMENT RECOVERY</h4>
+                    <p>The return on investment is a fee for the sale of water and the sale or participation of available state land (27,000 new hectares).</p>
+                    <p>Of these, the following should be considered in this investment modality: the execution of water distribution works, considering the recovery of the investment through the water sales tariff, in the participation of the available land; of the 27,000 hectares; the sale on account of the recovery of the investment of 5,000 hectares of land awarded to the Proponent, in addition to the Project in Assets carried out by the proponent for the agro-export development of 10,000 hectares, with an option to purchase after 10 years, which incorporates, within the aforementioned time period, the Lambayeque Region, through the Olmos Tinajones Special Project - PEOT, in the participation of 4% of the net profits. The income generated by the profits described will be executed by the proponent in works or social intervention activities, after presentation of needs and projects to close gaps within the scope of the Olmos Tinajones Special Project.</p>
+                    <p>The Lambayeque region will make 12,000 hectares available, out of a total of 27,000 hectares, for sale to businesses and farmers' associations in lots of 500 hectares.</p>
+                    <p>The sale of energy is a power tariff, which has been granted to a company in the sector.</p>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">PROJECT DESCRIPTION, PART 1: RE-ENLARGEMENT</h3>
+                    <p>For the First Phase of the First Stage of the Olmos Project, due to investment aspects, the Limón Dam was built only at a Height H=45 m -of the 85 m height considered in the original design-, said dam is of CFRD Type -rockfill dam with concrete face- considering in its construction the waterproofing elements and the foundation for the 85 m height of the original design.</p>
+                    <p>This project considers raising the existing dam from 45m to 85m (raising its height) in order to reach the original design height. It also includes the improvement and consolidation of the North-South slope and the tunnel pass for the oil pipeline, all while continuing to supply water to current users of the dam (approximately 23,000 hectares planted in Tierras Nuevas and 1,000 hectares planted in Valle Viejo).</p>
+                    
+                    <div class="text-center">
+                        <img src="PRESATABACONAS.png" alt="Tabaconas Dam" class="project-image">
+                    </div>
+                    
+                    <h4>Beneficiaries: Regrowth</h4>
+                    <p>It should be noted that, in the first phase of the project, the direct beneficiaries are 19 users (agro-export and agro-industrial companies located on the 38,000 hectares designated in Tierras Nuevas), plus 812 users located on the 5,500 hectares designated in the Valle Viejo de Olmos; more than 60,000 jobs have been created to date.</p>
+                    <p>With the execution of the expansion of the Limón dam in the 2nd phase, approximately 1,500 new direct jobs will be created, in addition to approximately 3,500 indirect jobs.</p>
+                    
+                    <h4>Location:</h4>
+                    <p>Districts of San Felipe and Pomahuaca, Province of Jaén, Department of Cajamarca.</p>
+                    
+                    <h4>Main Components:</h4>
+                    <p><strong>1: Limón Dam and Related Works</strong></p>
+                    <ul>
+                        <li>Raising the dam from 45 to 85 m in height.</li>
+                        <li>Main intake equipment (Entrance portal to the Trans-Andean Tunnel).</li>
+                        <li>Spillway and its adaptation to the purge tunnel,</li>
+                        <li>Adaptation of the current temporary intake,</li>
+                        <li>Reinforcement of the left bank and shoreline of the reservoir,</li>
+                        <li>Adaptation of the work for the ecological flow</li>
+                    </ul>
+                    
+                    <p><strong>2: Relocation of the Northern Peruvian Pipeline</strong></p>
+                    <ul>
+                        <li>Relocation to a 15 km long section.</li>
+                        <li>Construction of a tunnel bypass, 772.5 m long.</li>
+                    </ul>
+                    
+                    <h4>Key aspect:</h4>
+                    <p>With the reservoir having a larger storage volume, the water supply would be strengthened in the 43,000 hectares that currently benefit the First Phase of the First Stage of the Olmos Project and would be ready to receive the water transfer from the Tabaconas and Manchara rivers contemplated in the Second Phase, thus completing the First Stage of the Olmos Project.</p>
+                    
+                    <h4>Estimated investment amount for the first part of the second phase:</h4>
+                    <p>Approximately, including supervision, relocation and social intervention, $310,800,000</p>
+                    
+                    <h4>Complementarity of the 1st part of the 2nd phase:</h4>
+                    <ul>
+                        <li>It favors the conditions for the promotion of the Second Phase of the First Stage of the Olmos Project (transfer of water from the Tabaconas and Manchara rivers to the Huancabamba river).</li>
+                        <li>It strengthens the water supply of the Irrigation Project currently in service, corresponding to the First Phase of the First Stage of the Olmos Project</li>
+                    </ul>
+                    
+                    <h4>Alignment of the project with national, sectoral, regional and local plans:</h4>
+                    <p>It aligns with:</p>
+                    <ul>
+                        <li>Concerted Regional Development Plan</li>
+                        <li>Strategic Objective No. 5: Diversify the Productive Activity of the Department of Lambayeque.</li>
+                        <li>National Strategic Development Plan (PEDN) to 2050</li>
+                        <li>XI. Strategic commitment for national development to 2050</li>
+                        <li>National Objective 3: To raise the levels of competitiveness and productivity with decent employment and based on the sustainable use of resources, human capital, the intensive use of science and technology, and the digital transformation of the country.</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">PROJECT DESCRIPTION 2ND TRANSFER</h3>
+                    <p>Tabaconas and Manchara rivers for agricultural expansion.</p>
+                    
+                    <div class="text-center">
+                        <img src="RIOTABACONAS.png" alt="Tabaconas River" class="project-image">
+                    </div>
+                    
+                    <h4>MAIN COMPONENTS OF THE PROJECT FOR PART 2 OF PHASE 2</h4>
+                    
+                    <p><strong>a. Tabaconas Hydraulics</strong></p>
+                    <p><strong>a. Tabaconas Derivation</strong></p>
+                    <p>1.1 Tabaconas Derivation:</p>
+                    <ul>
+                        <li>Tabaconas Reservoir, with a dam 35-40 m high, spillway Q design = 145 m³/s, purge structure, and water intake for a design flow of 15 m³/s.</li>
+                        <li>Tabaconas pressure tunnel, for a flow rate Q = 15 m³/s and diameter D = 3.5 m, L = 2.43 km; includes 170 m of access. Up to the confluence with the Manchara tunnel.</li>
+                    </ul>
+                    
+                    <p><strong>b. Stain Bypass</strong></p>
+                    <p>1.2 Manchara Bypass:</p>
+                    <ul>
+                        <li>Intake with desander for Q = 16 to 63 m³/s, washing sluice of 79 m³/s, spillway for a design flow of 63 m³/s, and loose material dam with its contact structures.</li>
+                        <li>The Manchara aqueduct, to carry water from the Manchara intake to the entrance of the tunnel of the same name, Q = 16 m³/s, L = 1,766 m.</li>
+                        <li>The Manchara pressure tunnel, Q = 16 m³/s, D = 3.5 m, L = 6.20 km, is the continuation of the diversion from the Manchara river to the Shumaya tunnel.</li>
+                    </ul>
+                    
+                    <p><strong>c. Shumaya Tunnel</strong></p>
+                    <p>Shumaya Tunnel:</p>
+                    <p>The 11 km long tunnel receives water from the Tabaconas and Manchara tunnels and discharges it into the Shumaya ravine, a tributary of the Huancabamba River. The starting point of the Shumaya tunnel is considered to be the junction of the Tabaconas and Manchara tunnels. The tunnel has a diameter of 3.5 m and a flow rate of 31 m³/s.</p>
+                    
+                    <div class="text-center">
+                        <img src="BOTAMOCAMATCHARA.jpg" alt="Botamoca Matchara" class="project-image">
+                    </div>
+                    
+                    <p><strong>b. Olmos Hydraulics</strong></p>
+                    <ul>
+                        <li>Olmos Reservoir, with a 35 m high dam, spillway Qdis = 520 m³/s, purge structure, and 02 water intakes. Maximum elevation of 235.00 m to guarantee a usable capacity of VU = 60 MMC.</li>
+                        <li>Intake No. 1, for the supply of water to the southern irrigation zone (Motupe - Illimo), consisting of a 4.8 km tunnel and for a design flow rate of approximately 28 m³/s.</li>
+                        <li>Intake No. 2, for the supply of water to the central and northern irrigation zones (in the district of Olmos), consisting of a 143 m tunnel for a design flow of approximately 27 m³/s; it includes the loading chamber and gates for distribution to the pipelines to Cascajal, Tierras Nuevas, Connection to the Miraflores canal and the Major Irrigation Infrastructure of the Old Olmos Valley.</li>
+                    </ul>
+                    
+                    <div class="text-center">
+                        <img src="EMBALSEOLMOS.png" alt="Olmos Reservoir" class="project-image">
+                    </div>
+                    
+                    <p><strong>d. Major Irrigation Infrastructure of the Conduction System for the Delivery of Pressurized Water to 33,000 HA.</strong></p>
+                    <p>Independent pipelines for transmission and distribution, made of Glass Fiber Reinforced Polyester (GRP), as detailed below:</p>
+                    <ul>
+                        <li>Tunape sector in the old valley of the Olmos river, pipeline length 3.7 Km, one pumping station, one loading chamber, irrigation area 1,000 ha net.</li>
+                        <li>To the Cascajal river valley, La Playa – Pasábar sector, pipeline length 8.9 Km, net irrigation area 5,000 ha.</li>
+                        <li>To the new lands to be auctioned or of another modality in the Cascajal valley, length of pipeline lines 93.3 Km, irrigation area 27,000 ha.</li>
+                        <li>Connection to the Miraflores canal, 8.4 Km, (so that the water from Phase I destined for the Valle Nuevo – 38,000 ha does not flow through the natural course of the Olmos river).</li>
+                    </ul>
+                    
+                    <p><strong>e. Minor Irrigation Infrastructure of Distribution System, with Pressurized Water for Delivery at the Head of the Plot, to 6,000 HA. (1,000 HA. - Valle Viejo de Olmos / 5,000 HA. - Valle Viejo de Cascajal).</strong></p>
+                    <ul>
+                        <li>In the Tunape sector of the old valley of the Olmos river, total length of pipeline lines 15 km, for the supply of water to 1,000 ha of irrigation.</li>
+                        <li>Pasábar sector, of the Cascajal valley, total length of pipeline lines 88.5 Km, for the supply of water to 5,000 ha of irrigation.</li>
+                    </ul>
+                    
+                    <p><strong>f. Drainage System in the Irrigation Zone, Reforestation and Mitigation of Environmental Impacts.</strong></p>
+                    <ul>
+                        <li>70 km of surface stormwater drains.</li>
+                        <li>Environmental mitigation through reforestation of areas as detailed below:
+                            <ul>
+                                <li>1,200 ha for the intervention in the works for the agricultural incorporation.</li>
+                                <li>100 hectares for recovery through construction of works and access roads.</li>
+                                <li>40,000 ha for the sustainability of the project, in order to stabilize slopes and embankments in the upper basins.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>g. Compensation and Involuntary Relocation Plan.</strong></p>
+                    <p>This investment takes into account the amounts necessary to compensate those affected by the construction of the works, such as flood areas generated by the Tabaconas and Olmos reservoirs, the Manchara intake, pipeline routes, access roads, etc.</p>
+                    
+                    <h4>Beneficiaries: Water Transfer</h4>
+                    <p>The implementation of this stage, considering all its components, will benefit approximately 5,000 new direct jobs, in addition to approximately 12,000 indirect jobs.</p>
+                    
+                    <h4>Estimated investment amount for the second part of the second phase:</h4>
+                    <p>$1,528,304,500, including supervision, social intervention and other contingencies in its components.</p>
+                    
+                    <h4>Main Operation and Maintenance (O&M) activities:</h4>
+                    <ul>
+                        <li>O&M of the Tabaconas Hydraulic</li>
+                        <li>O&M of Olmos Hydraulics</li>
+                        <li>O&M of the Major Irrigation Infrastructure</li>
+                    </ul>
+                    
+                    <h4>Estimated cost of operation and maintenance (O&M):</h4>
+                    <p>$12 million</p>
+                    
+                    <h4>Considerations</h4>
+                    <p>Contingencies and social interventions within the process and execution that are not foreseen, to the total investment budget at reference values, may be considered a possible increase of 20% to the total budget, upon completion of the final study.</p>
+                    
+                    <div class="text-center">
+                        <img src="CENTRALHIDRO.png" alt="Hydroelectric Plant" class="project-image">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">SOCIAL AND ECONOMIC IMPACTS OF THE OLMOS PROJECT</h3>
+                    
+                    <h4>Phase 1.</h4>
+                    <p>The Olmos project, since its delivery, execution, and installation, has been underway for over 10 years, and the change in the economic and social growth of the Lambayeque region is significant. This is reflected in the direct and indirect employment generated through agro-industrial development in the area of influence, and in the increased activity of small farmers.</p>
+                    <p>The sustained growth of the agro-industry and related activities continues to rise despite extraordinary events such as the pandemic, El Niño phenomenon and other climatological phenomena.</p>
+                    
+                    <h5>Situation of the Lambayeque region prior to the implementation of the Olmos project</h5>
+                    <p>Within the scope of the project and in the Region, it was previously located in an area of poverty,</p>
+                    <p>The Olmos Project was born in a region trapped in poverty and a lack of opportunities, its economy dependent on precarious agriculture, lacking infrastructure and adequate water management. The region was neglected and lagging behind other areas of Peru, which hindered economic and social growth, limiting productive transformation and diversification, socioeconomic benefits such as the generation of formal employment, and improvements in the quality of life.</p>
+                    
+                    <h5>Relevant Data:</h5>
+                    <ul>
+                        <li>Lambayeque was trapped in an old model: basic agriculture, low income and many deficiencies, without water, without investment and with few opportunities, the region could not take off or improve the lives of its people.</li>
+                        <li>The countryside depended on crops like sugarcane and rice, and almost nothing was exported. The average income was only US$ 166 per month, and more than half the population lived in poverty.</li>
+                        <li>The Lambayeque economy grew by 3.5% in the period 2001-2006, a rate lower than the national average (5.6%) and that of the Northern Macroregion. US$ 1,315 was the average GDP per capita during the period 2001-2006, representing just over half of the national average.</li>
+                        <li>26% of the employed population depended on agriculture, consolidating it as the sector with the highest concentration of employment.</li>
+                        <li>The unemployment rate in 2006 was 5.6%, reflecting critical levels of job insecurity.</li>
+                        <li>Limited participation in agricultural exports, with an agricultural sector dominated by sugar cane and rice production, without significant productive diversification.</li>
+                        <li>Poor agricultural infrastructure, with low levels of irrigation, rural roads in poor condition and limited access to national and international markets.</li>
+                        <li>Limited access to technology, minimal innovation in agricultural production, and a lack of training in new production techniques. Deficiencies in basic services such as drinking water, sanitation, and electricity limited the well-being and development of the population.</li>
+                    </ul>
+                    
+                    <h5>Situation of the Lambayeque Region since the implementation of the Olmos project</h5>
+                    <ul>
+                        <li>In the first phase, they irrigated 23,800 hectares that were previously pure desert; agricultural exports grew by more than 30,000 percent in 10 years.</li>
+                        <li>More than 67,000 direct jobs were created. Workers' monthly income rose to US$1,311.</li>
+                        <li>More than 67,000 direct jobs were created, and investments exceeded US$3.9 billion.</li>
+                        <li>Technified agriculture has been promoted, attracting investors and agro-export companies that modernized the production chain. This structural change allowed for crop diversification and increased agricultural productivity, making Lambayeque a key center for the production of high-value commercial foods.</li>
+                        <li>It accelerated regional economic growth, surpassing the national average and that of the Northern Macroregion, and enabled specialization in high-value crops such as blueberries, avocados, and grapes, boosting exports. Lambayeque consolidated its position as a leading agricultural exporter.</li>
+                        <li>They have channeled nearly US$3.5 billion in investments, driven primarily by the availability of water infrastructure. This influx of private capital was key to modernizing agricultural production systems, generating positive impacts on export growth and employment.</li>
+                        <li>It transcends agribusiness, boosting formal employment, productive diversification, and growth in commerce and construction. Infrastructure modernization and the arrival of private investment have strengthened Lambayeque's economic resilience, reducing its dependence on traditional sectors and increasing its competitiveness in international markets. As a result, the region has consolidated its position as a driver of development in northern Peru, becoming the country's fourth-largest agricultural exporter.</li>
+                        <li>Lambayeque's economic growth, which exceeded the national average (5.1%), enabled the cultivation of export products such as blueberries, avocados, and grapes. Between 2016 and 2024, blueberry exports grew from US$0.6 million to US$453.5 million. Avocado exports reached US$177.9 million in 2024, with Olmos contributing 95%. This agro-export model boosted the region's competitiveness and positioned Peru as a global leader in fruit.</li>
+                        <li>The construction sector grew 214% between 2008 and 2023, with Olmos contributing US$69 million annually. Its impact was key in road and urban infrastructure, boosting investment and urban development. During the operational phase (2015-2023), its market share reached 8.6%, demonstrating a sustained influence.</li>
+                        <li>Agricultural exports from Lambayeque between 2015 and 2024 showed sustained growth, making the region the fourth largest agricultural exporter in the country. In 2015, exports reached US$466 million, but by 2024 the figure had climbed to US$680 million, demonstrating an increase driven by the greater participation of Olmos. From 2018 onward, accelerated growth was observed, with a turning point in 2019, when exports exceeded US$500 million, reflecting the consolidation of new, high value-added crops. By 2024, Olmos represented a significant proportion of total exports (73.8%), while the rest of Lambayeque maintained its contribution with traditional products. These increased exports have allowed Peru to surpass Chile in exports of:
+                            <ul>
+                                <li>GRAPES Varieties such as Sweet Globe and Red Globe are in high demand in the United States and Asia.</li>
+                                <li>BLUEBERRIES Peru is currently the world leader in blueberry exports, with sustained growth in volume and value.</li>
+                                <li>AVOCADOS AND MANGOES The project has boosted crops such as avocados and mangoes, products in high demand in European and Asian markets.</li>
+                            </ul>
+                        </li>
+                        <li>The project's contribution to VAT generation was 1% for 2023; however, for the operation stage, its average annual contribution was 1.4%, while in all phases of the project its contribution was 1.9%.</li>
+                        <li>According to figures from Provias Nacional, in 2024, the total vehicular flow, which measures the movement of light and heavy vehicles through the toll booths at the Olmos bypass, grew by 8.1% compared to 2023, due to the high traffic of light (10.7%) and heavy (9.6%) units, which was associated with the greater circulation of cargo vehicles of 3 to 7 axles due to the demand for this type of transport service in the agricultural, construction, manufacturing and commercial sectors.</li>
+                        <li>The Olmos Project has contributed to a steady decrease in poverty in its area of influence and in the region, consolidating its impact over time and strengthening the economic stability of families.</li>
+                    </ul>
+                    
+                    <h5>Key data on the social context during the execution of the first phase of the Olmos project</h5>
+                    <ul>
+                        <li>45,000 people have escaped poverty each year since the implementation of the Olmos Project.</li>
+                        <li>50.9% to 17.9% was the reduction of total poverty in Lambayeque between 2006 and 2023</li>
+                        <li>7.3% to 0.8% was the decrease in extreme poverty during the same period.</li>
+                        <li>95.9% of the population has access to health services in 2023, compared to 40.0% in 2006.</li>
+                        <li>Access to drinking water grew from 78.1% to 93.8% between 2006 and 2023</li>
+                        <li>10.8% has been the annual growth rate of spending on education since 2012.</li>
+                        <li>22.4 to 9.0 per thousand live births was the reduction in infant mortality between 2006 and 2023</li>
+                    </ul>
+                    
+                    <h4>Phase 2.</h4>
+                    <p>For the development and execution of the 2nd phase of the Olmos project, 27,000 new hectares could be added to the irrigation system.</p>
+                    <p>Agriculture would more than double, poverty would fall to less than 12%, 90,000 to 110,000 jobs could be created, and total investment would reach more than US$7 billion.</p>
+                    
+                    <h5>Key data on the social context that may be generated during the execution and implementation of the 2nd phase of the Olmos project</h5>
+                    <ul>
+                        <li>investment from users to more than (US$ million) 9,398.</li>
+                        <li>Accumulated value of agricultural exports exceeding (US $ million) 22,089</li>
+                        <li>Average annual growth rate of agricultural exports above (%) 9.9</li>
+                        <li>reduction of people in poverty to more than (thousands) 126</li>
+                        <li>Average annual growth rate of regional GVA (%) 3.7</li>
+                        <li>Average annual growth rate of agricultural VAT (%) 5.4</li>
+                        <li>Average annual employment growth rate above (%) 1.2</li>
+                        <li>Economic growth of Lambayeque average annual rate (%) 4.3</li>
+                        <li>Economic growth of the agricultural sector of Lambayeque average annual rate (%) 6</li>
+                        <li>Hectares irrigated by the Olmos project: 50,000 hectares with irrigation</li>
+                        <li>Agricultural exports from Lambayeque (US$ 3,100 million FOB)</li>
+                        <li>Direct and indirect employment in Lambayeque, thousands of jobs 110</li>
+                        <li>accumulated investment of US$7,420 million</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">INVITATION LETTER</h3>
+                    <div class="invitation-letter">
+                        <p><strong>GOBIERNO REGIONAL LAMBAYEQUE</strong><br>
+                        <strong>PROYECTO ESPECIAL OLMOS TINAJONES</strong><br>
+                        <strong>GERENCIA GENERAL</strong></p>
+                        
+                        <p>Id seguridad: 20176412<br>
+                        Año de la recuperación y consolidación de la economía Peruana</p>
+                        
+                        <p>Chiclayo 28 octubre 2025</p>
+                        
+                        <p><strong>OFICIO N° 003283-2025-GR.LAMB/PEOT-GG [515922611 - 3]</strong></p>
+                        
+                        <p><strong>Sr. JOSÉ LUIS TORRES</strong><br>
+                        <strong>Presidente</strong><br>
+                        <strong>Grupo empresarial CAPITOL</strong><br>
+                        <strong>Correo: jlig@grupocapitol.com</strong></p>
+                        
+                        <p><strong>ASUNTO:</strong> Aceptación de disposición para coordinaciones técnico-normativas y programación de reunión</p>
+                        
+                        <p><strong>REFERENCIA:</strong> Carta S/N recibida el 22/10/2025 SISGEDO (515922611- 2)</p>
+                        
+                        <p>De mi consideración:</p>
+                        
+                        <p>Me dirijo a usted en atención a su comunicación mediante la cual expresa la disposición del Grupo Empresarial Capital Español para iniciar las coordinaciones técnico-normativas relacionadas con la presentación de la Propuesta de Iniciativa Privada Autofinanciada – Fase II del Proyecto Olmos.</p>
+                        
+                        <p>Al respecto, el Proyecto Especial Olmos Tinajones (PEOT) saluda la iniciativa manifestada y expresa su conformidad para coordinar la programación de una visita técnica y reunión de trabajo, con el fin de consolidar los aspectos preliminares de la propuesta, en el marco de la normativa aplicable al mecanismo de asociaciones público-privadas y disposiciones del Decreto Legislativo Nº 1362 y su reglamento.</p>
+                        
+                        <p>A tal efecto, la programación de visita y reunión con su grupo empresarial, presidido por usted y a través de su consultor, la exposición de la propuesta IPA II fase Proyectos Olmos, se ha considerado para el día 17 de noviembre del 2025 a las 10:00 am. en la oficina de reuniones del Proyecto Olmos Tinajones – PEOT, la misma que será articulada a través de la Gerencia General y la Gerencia de Promoción de Inversiones del PEOT.</p>
+                        
+                        <p>Reitero mi reconocimiento al interés demostrado por su representada en el desarrollo y fortalecimiento del Proyecto Olmos Tinajones, iniciativa de alto impacto para el desarrollo sostenible de la Región Lambayeque.</p>
+                        
+                        <p>Sin otro particular, quedo de usted.</p>
+                        
+                        <p>Atentamente,</p>
+                        
+                        <p>Firmado digitalmente<br>
+                        <strong>LUIS GERMAN PIEDRA NUÑEZ</strong><br>
+                        <strong>GERENTE GENERAL PEOT</strong></p>
+                        
+                        <p>Fecha y hora de proceso: 28/10/2025 - 17:00:55</p>
+                        
+                        <p>Esta es una copia auténtica imprimible de un documento electrónico archivado por Gobierno Regional Lambayeque, aplicando lo dispuesto por el Art. 25 de D.S. 070-2013-PCM y la Tercera Disposición Complementaria Final del D.S. 026-2016-PCM. Su autenticidad e integridad pueden ser contrastadas a través de la siguiente dirección web: https://sisgedo3.regionlambayeque.gob.pe/verifica/</p>
+                        
+                        <p><strong>VoBo electrónico de:</strong><br>
+                        - ASESORIA LEGAL<br>
+                        PAULO ROBERTO BARTUREN PIZARRO<br>
+                        JEFE OFICINA ASESORIA JURIDICA (E)<br>
+                        28-10-2025 / 16:59:59</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Propfastinvest Group Ltd. All rights reserved.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Script para manejar errores de carga de imágenes
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    // Crear un div de respaldo si la imagen no carga
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'image-error';
+                    errorDiv.innerHTML = `<i class="fas fa-image"></i><br>Imagen no disponible: ${img.alt}`;
+                    
+                    // Reemplazar la imagen con el div de error
+                    img.parentNode.replaceChild(errorDiv, img);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

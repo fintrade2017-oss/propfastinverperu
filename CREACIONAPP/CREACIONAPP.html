@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sociedad APP en Perú - Análisis Legal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #ffd700;
+        }
+        
+        .slide {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .slide:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+            color: #ffcc00;
+        }
+        
+        .highlight {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+            margin: 20px 0;
+        }
+        
+        .warning {
+            background: rgba(255, 50, 50, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff3333;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: rgba(50, 205, 50, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #32cd32;
+            margin: 20px 0;
+        }
+        
+        ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+        }
+        
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .chart {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ffcc00 0% 90%,
+                #3498db 90% 100%
+            );
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .chart::before {
+            content: "90%";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .chart-labels {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .chart-label {
+            display: flex;
+            align-items: center;
+            margin: 0 15px;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 4px;
+        }
+        
+        .conclusion {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .conclusion h2 {
+            color: #fff;
+            border-bottom: none;
+        }
+        
+        .conclusion p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: #1a2a6c;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Botones flotantes */
+        .floating-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .floating-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #1a2a6c;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .floating-btn:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Panel de traducción */
+        .translate-panel {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            min-width: 200px;
+            color: #333;
+        }
+        
+        .translate-panel h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .translate-panel button {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px 0;
+            width: 100%;
+            text-align: left;
+            transition: background 0.3s ease;
+        }
+        
+        .translate-panel button:hover {
+            background: #2a3a7c;
+        }
+        
+        .translate-panel .close-btn {
+            background: #b21f1f;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .translate-panel .close-btn:hover {
+            background: #c22f2f;
+        }
+        
+        /* Indicador de carga */
+        .loading-indicator {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .loading-indicator i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Estilos para impresión */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+            
+            .floating-buttons, .translate-panel, .loading-indicator {
+                display: none !important;
+            }
+            
+            .slide {
+                background: #fff;
+                border: 1px solid #ddd;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            
+            h1, h2, h3 {
+                color: #1a2a6c;
+            }
+            
+            .highlight, .warning, .success {
+                border-left: 4px solid #1a2a6c;
+                background: #f9f9f9;
+            }
+            
+            .chart {
+                background: conic-gradient(
+                    #ffcc00 0% 90%,
+                    #3498db 90% 100%
+                );
+            }
+            
+            .btn {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .chart {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .floating-buttons {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .floating-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .translate-panel {
+                top: 70px;
+                right: 10px;
+                min-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botones flotantes -->
+    <div class="floating-buttons">
+        <button class="floating-btn" id="translateBtn">
+            <i class="fas fa-language"></i> Traducir
+        </button>
+    </div>
+    
+    <!-- Panel de traducción -->
+    <div class="translate-panel" id="translatePanel">
+        <h3>Seleccionar idioma</h3>
+        <button id="translateToEnglish">
+            <i class="fas fa-flag-usa"></i> English
+        </button>
+        <button id="translateToSpanish">
+            <i class="fas fa-flag"></i> Español
+        </button>
+        <button class="close-btn" id="closeTranslatePanel">
+            <i class="fas fa-times"></i> Cerrar
+        </button>
+    </div>
+    
+    <!-- Indicador de carga -->
+    <div class="loading-indicator" id="loadingIndicator">
+        <i class="fas fa-spinner"></i>
+        <p>Traduciendo...</p>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Sociedad APP en Perú</h1>
+            <div class="subtitle">Análisis de Estructura Accionaria y Viabilidad Legal</div>
+        </header>
+        
+        <div class="slide">
+            <h2><i class="fas fa-handshake"></i> ¿Qué es una APP en Perú?</h2>
+            <p>Una Asociación Público Privada (APP) es un contrato entre el Estado y el sector privado para:</p>
+            <ul>
+                <li>Desarrollar proyectos de infraestructura o servicios públicos</li>
+                <li>Compartir riesgos y recursos</li>
+                <li>Mejorar la eficiencia en la ejecución de proyectos</li>
+                <li>Marco legal principal: Ley N° 30230 (Ley de APPs) y modificatorias</li>
+            </ul>
+            <div class="highlight">
+                <strong>Base legal:</strong> Ley N° 30230, Ley N° 29230, Decreto Legislativo N° 1224 y Reglamento de APPs
+            </div>
+        </div>
+        
+        <div class="slide">
+            <h2><i class="fas fa-chart-pie"></i> Estructura Accionaria Propuesta</h2>
+            <div class="chart-container">
+                <div class="chart"></div>
+            </div>
+            <div class="chart-labels">
+                <div class="chart-label">
+                    <div class="color-box" style="background-color: #ffcc00;"></div>
+                    <span>Inversor privado (90%)</span>
+                </div>
+                <div class="chart-label">
+                    <div class="color-box" style="background-color: #3498db;"></div>
+                    <span>Gobierno (10%)</span>
+                </div>
+            </div>
+            <div class="highlight">
+                <strong>Propuesta:</strong> 90% para el inversor privado y 10% para el gobierno (local o central)
+            </div>
+        </div>
+        
+        <div class="slide">
+            <h2><i class="fas fa-balance-scale"></i> Restricción de Derechos al 10% (Gobierno)</h2>
+            <h3>¿Se puede quitar el derecho de voto?</h3>
+            <div class="warning">
+                <strong>Respuesta:</strong> No es posible eliminar completamente el derecho de voto según la Ley General de Sociedades (LGS)
+            </div>
+            <ul>
+                <li>La LGS (Ley N° 26887) establece que todas las acciones tienen derecho a voto (Art. 94)</li>
+                <li>Excepción: Acciones sin voto (Art. 95), pero con limitaciones:
+                    <ul>
+                        <li>No pueden superar el 50% del capital social</li>
+                        <li>Tienen derechos económicos pero no políticos</li>
+                        <li>Conceden derecho a voto en casos de transformación, fusión o disolución</li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="highlight">
+                <strong>Conclusión:</strong> Se pueden crear acciones sin voto para el 10%, pero mantendrían derecho a voto en decisiones fundamentales
+            </div>
+        </div>
+        
+        <div class="slide">
+            <h2><i class="fas fa-lock"></i> Impedir Acción de Bloqueo</h2>
+            <h3>¿Se puede evitar el bloqueo administrativo/gerencial?</h3>
+            <div class="success">
+                <strong>Respuesta:</strong> Sí es posible mediante una adecuada estructura estatutaria
+            </div>
+            <ul>
+                <li>La LGS permite establecer mayorías calificadas en los estatutos (Art. 126)</li>
+                <li>Se pueden definir quórums especiales que requieran más del 10% para bloquear decisiones</li>
+                <li>Recomendaciones:
+                    <ul>
+                        <li>Establecer mayorías del 75% o más para decisiones clave</li>
+                        <li>Limitar las materias donde el 10% tenga derecho a veto</li>
+                        <li>Definir claramente en el contrato de APP las facultades del Estado</li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="highlight">
+                <strong>Importante:</strong> El contrato de APP debe alinearse con la LGS y los estatutos sociales
+            </div>
+        </div>
+        
+        <div class="slide">
+            <h2><i class="fas fa-users-cog"></i> Consejo de Administración</h2>
+            <h3>Composición y Representación del 10%</h3>
+            <ul>
+                <li>La LGS no exige un número mínimo de directores (Art. 157)</li>
+                <li>Se puede constituir un directorio unipersonal (solo un miembro)</li>
+                <li>Si se crea un directorio con múltiples miembros:
+                    <ul>
+                        <li>No existe obligación de representación proporcional</li>
+                        <li>El estatuto puede definir la composición</li>
+                        <li>Se puede omitir la representación del 10% si no tiene derecho a voto</li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="success">
+                <strong>Recomendación:</strong> Establecer un directorio con 3 miembros designados por el inversor (90%), sin representación del gobierno
+            </div>
+            <div class="warning">
+                <strong>Precaución:</strong> Si el 10% tiene acciones sin voto, no tendría derecho a designar directores
+            </div>
+        </div>
+        
+        <div class="slide">
+            <h2><i class="fas fa-gavel"></i> Viabilidad Legal Según Legislación Peruana</h2>
+            <div class="highlight">
+                <strong>Conclusión general:</strong> La estructura propuesta es viable con adecuadas previsiones legales
+            </div>
+            <ul>
+                <li><strong>Acciones sin voto:</strong> Posible para el 10% con limitaciones (Art. 95 LGS)</li>
+                <li><strong>Bloqueo de decisiones:</strong> Evitable mediante mayorías calificadas en estatutos</li>
+                <li><strong>Directorio:</strong> Se puede omitir representación del 10% si no tiene derecho a voto</li>
+                <li><strong>Contrato de APP:</strong> Debe alinearse con la Ley N° 30230 y su reglamento</li>
+            </ul>
+            <div class="warning">
+                <strong>Recomendación clave:</strong> Consultar con abogados especializados en derecho societario y APPs para diseñar:
+                <ul>
+                    <li>Estatutos sociales adecuados</li>
+                    <li>Contrato de APP con cláusulas protectoras</li>
+                    <li>Estructura de gobierno corporativo eficiente</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="conclusion">
+            <h2>Conclusión Final</h2>
+            <p>La estructura de 90%-10% es viable en Perú con acciones sin voto para el Estado y un diseño estatutario adecuado</p>
+            <p>Se puede evitar el bloqueo administrativo y omitir la representación en el directorio si se siguen las previsiones de la Ley General de Sociedades</p>
+            <button class="btn" id="printBtn">
+                <i class="fas fa-print"></i> Imprimir Análisis Completo
+            </button>
+        </div>
+        
+        <footer>
+            <p>Presentación elaborada según la legislación peruana vigente (Ley General de Sociedades N° 26887 y Ley de APPs N° 30230)</p>
+            <p>© 2025 Propfastinvest Group Ltd.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elementos del DOM
+        const translateBtn = document.getElementById('translateBtn');
+        const translatePanel = document.getElementById('translatePanel');
+        const translateToEnglish = document.getElementById('translateToEnglish');
+        const translateToSpanish = document.getElementById('translateToSpanish');
+        const closeTranslatePanel = document.getElementById('closeTranslatePanel');
+        const printBtn = document.getElementById('printBtn');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        
+        // Evento para mostrar/ocultar el panel de traducción
+        translateBtn.addEventListener('click', function() {
+            if (translatePanel.style.display === 'block') {
+                translatePanel.style.display = 'none';
+            } else {
+                translatePanel.style.display = 'block';
+            }
+        });
+        
+        // Evento para cerrar el panel de traducción
+        closeTranslatePanel.addEventListener('click', function() {
+            translatePanel.style.display = 'none';
+        });
+        
+        // Evento para traducir al inglés
+        translateToEnglish.addEventListener('click', function() {
+            translatePage('en');
+        });
+        
+        // Evento para traducir al español
+        translateToSpanish.addEventListener('click', function() {
+            translatePage('es');
+        });
+        
+        // Función para traducir la página
+        function translatePage(targetLang) {
+            // Mostrar indicador de carga
+            loadingIndicator.style.display = 'block';
+            translatePanel.style.display = 'none';
+            
+            // Obtener el HTML actual de la página
+            const pageHTML = document.documentElement.outerHTML;
+            
+            // Crear un formulario para enviar a Google Translate
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `https://translate.google.com/translate`;
+            form.target = '_blank';
+            
+            // Crear campos ocultos para la traducción
+            const inputHTML = document.createElement('input');
+            inputHTML.type = 'hidden';
+            inputHTML.name = 'u';
+            inputHTML.value = window.location.href;
+            
+            const inputLang = document.createElement('input');
+            inputLang.type = 'hidden';
+            inputLang.name = 'sl';
+            inputLang.value = 'auto';
+            
+            const inputTarget = document.createElement('input');
+            inputTarget.type = 'hidden';
+            inputTarget.name = 'tl';
+            inputTarget.value = targetLang;
+            
+            // Agregar campos al formulario
+            form.appendChild(inputHTML);
+            form.appendChild(inputLang);
+            form.appendChild(inputTarget);
+            
+            // Agregar formulario al cuerpo y enviar
+            document.body.appendChild(form);
+            
+            // Ocultar indicador de carga después de un breve retraso
+            setTimeout(() => {
+                loadingIndicator.style.display = 'none';
+                form.submit();
+                document.body.removeChild(form);
+            }, 1000);
+        }
+        
+        // Evento para imprimir la página
+        printBtn.addEventListener('click', function() {
+            window.print();
+        });
+        
+        // Cerrar el panel de traducción al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            if (!translatePanel.contains(event.target) && event.target !== translateBtn) {
+                translatePanel.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

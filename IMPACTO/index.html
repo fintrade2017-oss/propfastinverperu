@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Impacto de Proyectos en Perú | Impact Study of Projects in Peru</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .logo {
+            margin-bottom: 20px;
+        }
+        .logo img {
+            max-width: 200px;
+        }
+        h1 {
+            color: #0056b3;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .section {
+            background-color: #fff;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+        }
+        .language-divider {
+            margin: 30px 0;
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
+        }
+        .highlight {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-left: 4px solid #0056b3;
+            margin: 15px 0;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0056b3;
+            color: white;
+            margin-top: 40px;
+        }
+        .project-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .project-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .project-list li:before {
+            content: "▶ ";
+            color: #0056b3;
+            font-weight: bold;
+        }
+        .impact-stat {
+            display: inline-block;
+            background-color: #0056b3;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .investment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .investment-table th, .investment-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .investment-table th {
+            background-color: #0056b3;
+            color: white;
+        }
+        .investment-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .note {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .language-toggle:hover {
+            background-color: #004494;
+        }
+        .hidden {
+            display: none;
+        }
+        /* Estilos para la nueva sección de cálculos */
+        .calculator-section {
+            background-color: #f0f7ff;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #004494;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .results h3 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+        .currency-toggle {
+            margin: 15px 0;
+        }
+        .currency-toggle button {
+            background-color: #f0f7ff;
+            border: 1px solid #0056b3;
+            color: #0056b3;
+            padding: 8px 15px;
+            margin-right: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .currency-toggle button.active {
+            background-color: #0056b3;
+            color: white;
+        }
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin: 20px 0;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Estilos para la sección de cultivos */
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .crop-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .crop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .crop-card h4 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .crop-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .crop-stat {
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+        .crop-stat strong {
+            color: #0056b3;
+        }
+        .crop-profitability {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 10px;
+            padding: 5px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .high-profitability {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .medium-profitability {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .low-profitability {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .crop-selector {
+            margin: 20px 0;
+        }
+        .crop-selector select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .crop-details {
+            background-color: white;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .crop-details h3 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+        .crop-details table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .crop-details th, .crop-details td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .crop-details th {
+            background-color: #f0f7ff;
+            color: #0056b3;
+        }
+        .crop-details tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        /* Estilos para la sección de infraestructura social */
+        .infra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .infra-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .infra-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .infra-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: #0056b3;
+        }
+        .infra-card h3 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .infra-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+        .infra-stat {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .infra-stat:last-child {
+            border-bottom: none;
+        }
+        .infra-stat .label {
+            font-weight: bold;
+        }
+        .infra-stat .value {
+            color: #0056b3;
+            font-weight: bold;
+        }
+        .infra-cost {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+            font-weight: bold;
+            color: #0056b3;
+            text-align: right;
+            font-size: 1.1em;
+        }
+        .infra-summary {
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .infra-summary h3 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+        .infra-summary table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .infra-summary th, .infra-summary td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .infra-summary th {
+            background-color: #0056b3;
+            color: white;
+        }
+        .infra-summary tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .infra-chart-container {
+            width: 100%;
+            height: 400px;
+            margin: 20px 0;
+        }
+        .infra-input-group {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .infra-input-group h3 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .infra-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        @media (max-width: 768px) {
+            .infra-input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .total-cost {
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px solid #0056b3;
+        }
+        .total-cost h3 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .total-cost .amount {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .chart-tabs {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .chart-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .chart-tab.active {
+            background-color: #0056b3;
+            color: white;
+            border-color: #0056b3;
+        }
+        .chart-content {
+            display: none;
+        }
+        .chart-content.active {
+            display: block;
+        }
+        /* Estilos para la sección de rentabilidad de recursos */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .resource-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: #0056b3;
+        }
+        .resource-card h3 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .resource-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+        .resource-stat {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .resource-stat:last-child {
+            border-bottom: none;
+        }
+        .resource-stat .label {
+            font-weight: bold;
+        }
+        .resource-stat .value {
+            color: #0056b3;
+            font-weight: bold;
+        }
+        .resource-profit {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+            font-weight: bold;
+            color: #0056b3;
+            text-align: right;
+            font-size: 1.1em;
+        }
+        .resource-summary {
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .resource-summary h3 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+        .resource-summary table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .resource-summary th, .resource-summary td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .resource-summary th {
+            background-color: #0056b3;
+            color: white;
+        }
+        .resource-summary tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .resource-chart-container {
+            width: 100%;
+            height: 400px;
+            margin: 20px 0;
+        }
+        .resource-input-group {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .resource-input-group h3 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .resource-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        @media (max-width: 768px) {
+            .resource-input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .total-profit {
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px solid #0056b3;
+        }
+        .total-profit h3 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .total-profit .amount {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .payback-period {
+            background-color: #d4edda;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px solid #28a745;
+        }
+        .payback-period h3 {
+            color: #155724;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .payback-period .amount {
+            font-size: 2em;
+            font-weight: bold;
+            color: #155724;
+        }
+        
+        /* Estilos para el botón de impresión */
+        .print-button {
+            position: absolute;
+            top: 20px;
+            right: 170px; /* Posicionado a la izquierda del botón de idioma */
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .print-button:hover {
+            background-color: #218838;
+        }
+        
+        /* Estilos para la impresión */
+        @media print {
+            /* Ocultar elementos que no deben imprimirse */
+            .language-toggle, .print-button, .btn, .currency-toggle button, .chart-tabs, .crop-selector, .infra-input-group, .resource-input-group {
+                display: none !important;
+            }
+            
+            /* Ajustar el cuerpo para impresión */
+            body {
+                font-size: 12pt;
+                line-height: 1.4;
+                color: #000;
+                background-color: #fff;
+            }
+            
+            /* Asegurar que las secciones no se corten entre páginas */
+            .section {
+                page-break-inside: avoid;
+                margin-bottom: 20pt;
+                padding: 10pt;
+                border: 1pt solid #ddd;
+                border-radius: 5pt;
+            }
+            
+            /* Ajustar el encabezado para impresión */
+            header {
+                padding: 10pt 0;
+                text-align: center;
+            }
+            
+            /* Ajustar el pie de página para impresión */
+            footer {
+                margin-top: 20pt;
+                padding: 10pt;
+                text-align: center;
+                background-color: #f0f0f0;
+                color: #000;
+            }
+            
+            /* Optimizar tablas para impresión */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 10pt 0;
+            }
+            
+            th, td {
+                border: 1pt solid #ddd;
+                padding: 8pt;
+                text-align: left;
+            }
+            
+            th {
+                background-color: #f0f0f0;
+                color: #000;
+            }
+            
+            /* Optimizar gráficos para impresión */
+            .chart-container {
+                page-break-inside: avoid;
+                margin: 20pt 0;
+                height: 300pt;
+            }
+            
+            /* Optimizar tarjetas para impresión */
+            .crop-card, .infra-card, .resource-card {
+                page-break-inside: avoid;
+                border: 1pt solid #ddd;
+                margin-bottom: 15pt;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://z-cdn-media.chatglm.cn/files/3bdc9269-83f9-4350-ad3f-25658274b34f_logopropfast.png?auth_key=1793195547-0d501f15421d41dca05c8bc8a7b7ca6f-0-f5b4813175121adf47ce70e2f2c0f652" alt="Propfastinvest Group Ltd Logo">
+        </div>
+        <div id="spanish-header">
+            <h1>Estudio de Impacto de Proyectos en Perú</h1>
+            <div class="subtitle">Análisis del impacto en la economía peruana</div>
+        </div>
+        <div id="english-header" class="hidden">
+            <h1>Impact Study of Projects in Peru</h1>
+            <div class="subtitle">Analysis of the impact on the Peruvian economy</div>
+        </div>
+        <button id="print-button" class="print-button">Imprimir</button>
+        <button id="language-toggle" class="language-toggle">English</button>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>Introducción | Introduction</h2>
+            
+            <div id="spanish-content">
+                <p>El presente estudio analiza el impacto que tendrán los proyectos de Poechos, Pampas Verdes y Olmos Tinajones, ejecutados por Propfastinvest Group Ltd., en diversos sectores clave de la economía peruana. Estos proyectos representan una inversión significativa que transformará la infraestructura y el desarrollo regional en el país.</p>
+                
+                <div class="highlight">
+                    <h3>Desglose de la Inversión:</h3>
+                    <table class="investment-table">
+                        <tr>
+                            <th>Proyecto</th>
+                            <th>Inversión Original</th>
+                            <th>Inversión en USD</th>
+                        </tr>
+                        <tr>
+                            <td>Olmos</td>
+                            <td>$2,990 millones</td>
+                            <td>$2,990 millones</td>
+                        </tr>
+                        <tr>
+                            <td>Poechos</td>
+                            <td>€5,630 millones</td>
+                            <td>$6,080 millones</td>
+                        </tr>
+                        <tr>
+                            <td>Pampas Verdes</td>
+                            <td>€6,541 millones</td>
+                            <td>$7,064 millones</td>
+                        </tr>
+                        <tr>
+                            <th>Total</th>
+                            <th>-</th>
+                            <th><span class="impact-stat">$16,134 millones</span></th>
+                        </tr>
+                    </table>
+                    <p class="note">Nota: La conversión de euros a dólares se ha realizado utilizando un tipo de cambio aproximado de 1 EUR = 1.08 USD.</p>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>This study analyzes the impact that the Poechos, Pampas Verdes, and Olmos Tinajones projects, executed by Propfastinvest Group Ltd., will have on various key sectors of the Peruvian economy. These projects represent a significant investment that will transform infrastructure and regional development in the country.</p>
+                
+                <div class="highlight">
+                    <h3>Investment Breakdown:</h3>
+                    <table class="investment-table">
+                        <tr>
+                            <th>Project</th>
+                            <th>Original Investment</th>
+                            <th>Investment in USD</th>
+                        </tr>
+                        <tr>
+                            <td>Olmos</td>
+                            <td>$2,990 million</td>
+                            <td>$2,990 million</td>
+                        </tr>
+                        <tr>
+                            <td>Poechos</td>
+                            <td>€5,630 million</td>
+                            <td>$6,080 million</td>
+                        </tr>
+                        <tr>
+                            <td>Pampas Verdes</td>
+                            <td>€6,541 million</td>
+                            <td>$7,064 million</td>
+                        </tr>
+                        <tr>
+                            <th>Total</th>
+                            <th>-</th>
+                            <th><span class="impact-stat">$16,134 million</span></th>
+                        </tr>
+                    </table>
+                    <p class="note">Note: The conversion from euros to US dollars has been made using an approximate exchange rate of 1 EUR = 1.08 USD.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Impacto en la Economía Nacional | Impact on the National Economy</h2>
+            
+            <div id="spanish-content">
+                <p>La ejecución de estos proyectos por parte de Propfastinvest Group Ltd. generará un impacto significativo en la economía peruana a través de múltiples vías:</p>
+                
+                <ul>
+                    <li><span class="impact-stat">+5.8% PIB</span> Contribución esperada al crecimiento del PIB regional</li>
+                    <li>Creación de aproximadamente <span class="impact-stat">86,400 empleos directos</span> y <span class="impact-stat">259,300 empleos indirectos</span> durante la fase de construcción</li>
+                    <li>Inversión total de <span class="impact-stat">$16,134 millones</span></li>
+                    <li>Incremento en la recaudación fiscal estimada en <span class="impact-stat">$2,420 millones</span> anuales</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>Estos proyectos no solo impulsarán el crecimiento económico a corto plazo durante su construcción, sino que sentarán las bases para un desarrollo sostenible a largo plazo en las regiones donde se implementarán.</p>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>The execution of these projects by Propfastinvest Group Ltd. will generate a significant impact on the Peruvian economy through multiple channels:</p>
+                
+                <ul>
+                    <li><span class="impact-stat">+5.8% GDP</span> Expected contribution to regional GDP growth</li>
+                    <li>Creation of approximately <span class="impact-stat">86,400 direct jobs</span> and <span class="impact-stat">259,300 indirect jobs</span> during the construction phase</li>
+                    <li>Total investment of <span class="impact-stat">$16,134 million</span></li>
+                    <li>Increase in tax revenue estimated at <span class="impact-stat">$2,420 million</span> annually</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>These projects will not only boost short-term economic growth during their construction but will also lay the foundations for sustainable long-term development in the regions where they will be implemented.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva sección para cálculos de bonos verdes -->
+        <div class="section">
+            <h2>Bonos Verdes y Cuenta de Explotación | Green Bonds and Income Statement</h2>
+            
+            <div id="spanish-content">
+                <p>Utilice la siguiente calculadora para estimar el volumen de bonos verdes que se pueden generar anualmente y su impacto en la cuenta de explotación.</p>
+                
+                <div class="calculator-section">
+                    <div class="grid-container">
+                        <div>
+                            <h3>Parámetros de Cálculo</h3>
+                            <div class="form-group">
+                                <label for="project-select">Proyecto:</label>
+                                <select id="project-select">
+                                    <option value="all">Todos los proyectos</option>
+                                    <option value="olmos">Olmos Tinajones</option>
+                                    <option value="poechos">Poechos</option>
+                                    <option value="pampas">Pampas Verdes</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bond-percentage">Porcentaje de inversión para bonos verdes (%):</label>
+                                <input type="number" id="bond-percentage" value="30" min="1" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="bond-term">Plazo de los bonos (años):</label>
+                                <input type="number" id="bond-term" value="10" min="1" max="30">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest-rate">Tasa de interés anual (%):</label>
+                                <input type="number" id="interest-rate" value="4.5" min="0.1" max="15" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="annual-return">Retorno anual esperado (%):</label>
+                                <input type="number" id="annual-return" value="8" min="0.1" max="20" step="0.1">
+                            </div>
+                            <button id="calculate-btn" class="btn">Calcular</button>
+                        </div>
+                        <div>
+                            <h3>Resultados</h3>
+                            <div class="currency-toggle">
+                                <button id="eur-btn" class="active">EUR</button>
+                                <button id="usd-btn">USD</button>
+                            </div>
+                            <div id="results" class="results">
+                                <p>Haga clic en "Calcular" para ver los resultados.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>Use the following calculator to estimate the volume of green bonds that can be generated annually and their impact on the income statement.</p>
+                
+                <div class="calculator-section">
+                    <div class="grid-container">
+                        <div>
+                            <h3>Calculation Parameters</h3>
+                            <div class="form-group">
+                                <label for="project-select">Project:</label>
+                                <select id="project-select">
+                                    <option value="all">All projects</option>
+                                    <option value="olmos">Olmos Tinajones</option>
+                                    <option value="poechos">Poechos</option>
+                                    <option value="pampas">Pampas Verdes</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bond-percentage">Investment percentage for green bonds (%):</label>
+                                <input type="number" id="bond-percentage" value="30" min="1" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="bond-term">Bond term (years):</label>
+                                <input type="number" id="bond-term" value="10" min="1" max="30">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest-rate">Annual interest rate (%):</label>
+                                <input type="number" id="interest-rate" value="4.5" min="0.1" max="15" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="annual-return">Expected annual return (%):</label>
+                                <input type="number" id="annual-return" value="8" min="0.1" max="20" step="0.1">
+                            </div>
+                            <button id="calculate-btn" class="btn">Calculate</button>
+                        </div>
+                        <div>
+                            <h3>Results</h3>
+                            <div class="currency-toggle">
+                                <button id="eur-btn" class="active">EUR</button>
+                                <button id="usd-btn">USD</button>
+                            </div>
+                            <div id="results" class="results">
+                                <p>Click "Calculate" to see the results.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Impacto en la Agricultura | Impact on Agriculture</h2>
+            
+            <div id="spanish-content">
+                <p>Los proyectos de infraestructura hídrica desarrollados por Propfastinvest Group Ltd. transformarán el sector agrícola peruano:</p>
+                
+                <ul>
+                    <li>Ampliación de la frontera agrícola en <span class="impact-stat">150,000 hectáreas</span> nuevas</li>
+                    <li>Modernización de los sistemas de riego en <span class="impact-stat">85,000 hectáreas</span> existentes</li>
+                    <li>Aumento de la productividad agrícola en un <span class="impact-stat">40%</span> en las áreas beneficiadas</li>
+                    <li>Diversificación de cultivos con alto valor agregado</li>
+                    <li>Reducción de la vulnerabilidad a sequías e inundaciones</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>El proyecto Olmos Tinajones, en particular, permitirá llevar aguas de la vertiente del Atlántico a la vertiente del Pacífico, beneficiando a más de 40,000 familias y transformando el desierto costero en una zona agrícola productiva.</p>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>The water infrastructure projects developed by Propfastinvest Group Ltd. will transform the Peruvian agricultural sector:</p>
+                
+                <ul>
+                    <li>Expansion of the agricultural frontier by <span class="impact-stat">150,000 new hectares</span></li>
+                    <li>Modernization of irrigation systems on <span class="impact-stat">85,000 existing hectares</span></li>
+                    <li>Increase in agricultural productivity by <span class="impact-stat">40%</span> in benefited areas</li>
+                    <li>Diversification of high-value-added crops</li>
+                    <li>Reduction of vulnerability to droughts and floods</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>The Olmos Tinajones project, in particular, will allow transferring water from the Atlantic slope to the Pacific slope, benefiting more than 40,000 families and transforming the coastal desert into a productive agricultural zone.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva sección sobre cultivos rentables -->
+        <div class="section">
+            <h2>Estudio de Cultivos Rentables | Profitable Crops Study</h2>
+            
+            <div id="spanish-content">
+                <p>Con un sistema de riego perfecto, es fundamental seleccionar cultivos que maximicen la rentabilidad de las nuevas tierras agrícolas. A continuación presentamos un análisis de los cultivos más prometedores para las regiones beneficiadas por los proyectos.</p>
+                
+                <div class="crop-selector">
+                    <label for="crop-compare"><strong>Comparar rentabilidad de cultivos:</strong></label>
+                    <select id="crop-compare">
+                        <option value="all">Todos los cultivos</option>
+                        <option value="cacao">Cacao</option>
+                        <option value="cafe">Café</option>
+                        <option value="palta">Palta (Aguacate)</option>
+                        <option value="arandanos">Arándanos</option>
+                        <option value="esparragos">Espárragos</option>
+                        <option value="uva">Uva</option>
+                        <option value="mango">Mango</option>
+                        <option value="quinua">Quinua</option>
+                        <option value="maiz">Maíz Morado</option>
+                        <option value="alcachofa">Alcachofa</option>
+                    </select>
+                </div>
+                
+                <div class="crop-grid" id="crop-grid">
+                    <!-- Las tarjetas de cultivos se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="crop-details" id="crop-details">
+                    <h3>Detalles de Rentabilidad por Cultivo</h3>
+                    <p>Seleccione un cultivo en el menú desplegable para ver un análisis detallado de su rentabilidad.</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="cropChart"></canvas>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>With a perfect irrigation system, it is essential to select crops that maximize the profitability of the new agricultural lands. Below we present an analysis of the most promising crops for the regions benefited by the projects.</p>
+                
+                <div class="crop-selector">
+                    <label for="crop-compare"><strong>Compare crop profitability:</strong></label>
+                    <select id="crop-compare">
+                        <option value="all">All crops</option>
+                        <option value="cacao">Cocoa</option>
+                        <option value="cafe">Coffee</option>
+                        <option value="palta">Avocado</option>
+                        <option value="arandanos">Blueberries</option>
+                        <option value="esparragos">Asparagus</option>
+                        <option value="uva">Grapes</option>
+                        <option value="mango">Mango</option>
+                        <option value="quinua">Quinoa</option>
+                        <option value="maiz">Purple Corn</option>
+                        <option value="alcachofa">Artichoke</option>
+                    </select>
+                </div>
+                
+                <div class="crop-grid" id="crop-grid">
+                    <!-- Crop cards will be generated dynamically with JavaScript -->
+                </div>
+                
+                <div class="crop-details" id="crop-details">
+                    <h3>Crop Profitability Details</h3>
+                    <p>Select a crop from the dropdown to see a detailed analysis of its profitability.</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="cropChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva sección sobre infraestructura social -->
+        <div class="section">
+            <h2>Infraestructura Social Necesaria | Required Social Infrastructure</h2>
+            
+            <div id="spanish-content">
+                <p>Para garantizar el desarrollo integral de las regiones beneficiadas por los proyectos, es necesario planificar y construir infraestructura social que cubra todas las necesidades básicas de la población. A continuación presentamos un análisis detallado de la infraestructura requerida y su costo estimado.</p>
+                
+                <div class="infra-input-group">
+                    <h3>Parámetros de Cálculo</h3>
+                    <div class="infra-input-row">
+                        <div class="form-group">
+                            <label for="population-density">Densidad poblacional (personas/km²):</label>
+                            <input type="number" id="population-density" value="25" min="5" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="family-size">Tamaño promedio familiar:</label>
+                            <input type="number" id="family-size" value="4" min="2" max="8">
+                        </div>
+                    </div>
+                    <div class="infra-input-row">
+                        <div class="form-group">
+                            <label for="area-hectares">Área total beneficiada (hectáreas):</label>
+                            <input type="number" id="area-hectares" value="150000" min="1000" max="500000">
+                        </div>
+                        <div class="form-group">
+                            <label for="urban-percentage">Porcentaje de área urbana (%):</label>
+                            <input type="number" id="urban-percentage" value="15" min="5" max="30">
+                        </div>
+                    </div>
+                    <button id="calculate-infra" class="btn">Calcular Infraestructura Necesaria</button>
+                </div>
+                
+                <div class="infra-grid" id="infra-grid">
+                    <!-- Las tarjetas de infraestructura se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="total-cost" id="total-cost" style="display: none;">
+                    <h3>Costo Total Estimado de Infraestructura Social</h3>
+                    <div class="amount" id="total-cost-amount">$0</div>
+                </div>
+                
+                <div class="infra-summary" id="infra-summary">
+                    <h3>Resumen de Infraestructura Requerida</h3>
+                    <p>Haga clic en "Calcular Infraestructura Necesaria" para ver los resultados.</p>
+                </div>
+                
+                <div class="chart-tabs">
+                    <div class="chart-tab active" data-chart="units">Unidades Requeridas</div>
+                    <div class="chart-tab" data-chart="costs">Costos Estimados</div>
+                </div>
+                
+                <div class="chart-content active" id="units-chart">
+                    <div class="infra-chart-container">
+                        <canvas id="infraChartUnits"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-content" id="costs-chart">
+                    <div class="infra-chart-container">
+                        <canvas id="infraChartCosts"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>To ensure the comprehensive development of the regions benefited by the projects, it is necessary to plan and build social infrastructure that covers all the basic needs of the population. Below we present a detailed analysis of the required infrastructure and its estimated cost.</p>
+                
+                <div class="infra-input-group">
+                    <h3>Calculation Parameters</h3>
+                    <div class="infra-input-row">
+                        <div class="form-group">
+                            <label for="population-density">Population density (people/km²):</label>
+                            <input type="number" id="population-density" value="25" min="5" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="family-size">Average family size:</label>
+                            <input type="number" id="family-size" value="4" min="2" max="8">
+                        </div>
+                    </div>
+                    <div class="infra-input-row">
+                        <div class="form-group">
+                            <label for="area-hectares">Total benefited area (hectares):</label>
+                            <input type="number" id="area-hectares" value="150000" min="1000" max="500000">
+                        </div>
+                        <div class="form-group">
+                            <label for="urban-percentage">Urban area percentage (%):</label>
+                            <input type="number" id="urban-percentage" value="15" min="5" max="30">
+                        </div>
+                    </div>
+                    <button id="calculate-infra" class="btn">Calculate Required Infrastructure</button>
+                </div>
+                
+                <div class="infra-grid" id="infra-grid">
+                    <!-- Infrastructure cards will be generated dynamically with JavaScript -->
+                </div>
+                
+                <div class="total-cost" id="total-cost" style="display: none;">
+                    <h3>Estimated Total Cost of Social Infrastructure</h3>
+                    <div class="amount" id="total-cost-amount">$0</div>
+                </div>
+                
+                <div class="infra-summary" id="infra-summary">
+                    <h3>Summary of Required Infrastructure</h3>
+                    <p>Click "Calculate Required Infrastructure" to see the results.</p>
+                </div>
+                
+                <div class="chart-tabs">
+                    <div class="chart-tab active" data-chart="units">Required Units</div>
+                    <div class="chart-tab" data-chart="costs">Estimated Costs</div>
+                </div>
+                
+                <div class="chart-content active" id="units-chart">
+                    <div class="infra-chart-container">
+                        <canvas id="infraChartUnits"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-content" id="costs-chart">
+                    <div class="infra-chart-container">
+                        <canvas id="infraChartCosts"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva sección sobre rentabilidad de recursos -->
+        <div class="section">
+            <h2>Rentabilidad por Venta de Recursos | Resource Sales Profitability</h2>
+            
+            <div id="spanish-content">
+                <p>Los proyectos de infraestructura desarrollados por Propfastinvest Group Ltd. generarán ingresos significativos a través de la venta de energía eléctrica y agua. Utilice la siguiente calculadora para estimar la rentabilidad esperada según los precios actuales del mercado peruano.</p>
+                
+                <div class="resource-input-group">
+                    <h3>Parámetros de Cálculo</h3>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="energy-price">Precio de la energía (USD/MWh):</label>
+                            <input type="number" id="energy-price" value="55" min="20" max="100" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="water-price">Precio del agua (USD/m³):</label>
+                            <input type="number" id="water-price" value="0.3" min="0.1" max="2" step="0.01">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="olmos-energy">Generación de energía Olmos (GWh/año):</label>
+                            <input type="number" id="olmos-energy" value="0" min="0" max="5000" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="olmos-water">Volumen de agua Olmos (millones m³/año):</label>
+                            <input type="number" id="olmos-water" value="1000" min="0" max="5000" step="10">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="poechos-energy">Generación de energía Poechos (GWh/año):</label>
+                            <input type="number" id="poechos-energy" value="2640" min="0" max="5000" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="poechos-water">Volumen de agua Poechos (millones m³/año):</label>
+                            <input type="number" id="poechos-water" value="1000" min="0" max="5000" step="10">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="pampas-energy">Generación de energía Pampas (GWh/año):</label>
+                            <input type="number" id="pampas-energy" value="2640" min="0" max="5000" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="pampas-water">Volumen de agua Pampas (millones m³/año):</label>
+                            <input type="number" id="pampas-water" value="1000" min="0" max="5000" step="10">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="operating-cost">Costos operativos (% de ingresos):</label>
+                            <input type="number" id="operating-cost" value="15" min="5" max="50" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenance-cost">Costos de mantenimiento (% de ingresos):</label>
+                            <input type="number" id="maintenance-cost" value="10" min="5" max="30" step="1">
+                        </div>
+                    </div>
+                    <button id="calculate-profit" class="btn">Calcular Rentabilidad</button>
+                </div>
+                
+                <div class="resource-grid" id="resource-grid">
+                    <!-- Las tarjetas de recursos se generarán dinámicamente con JavaScript -->
+                </div>
+                
+                <div class="total-profit" id="total-profit" style="display: none;">
+                    <h3>Rentabilidad Neta Anual Estimada</h3>
+                    <div class="amount" id="total-profit-amount">$0</div>
+                </div>
+                
+                <div class="payback-period" id="payback-period" style="display: none;">
+                    <h3>Período de Recuperación de Inversión</h3>
+                    <div class="amount" id="payback-period-amount">0 años</div>
+                </div>
+                
+                <div class="resource-summary" id="resource-summary">
+                    <h3>Resumen de Rentabilidad por Recursos</h3>
+                    <p>Haga clic en "Calcular Rentabilidad" para ver los resultados.</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="resourceChart"></canvas>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>The infrastructure projects developed by Propfastinvest Group Ltd. will generate significant revenue through the sale of electricity and water. Use the following calculator to estimate the expected profitability based on current market prices in Peru.</p>
+                
+                <div class="resource-input-group">
+                    <h3>Calculation Parameters</h3>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="energy-price">Energy Price (USD/MWh):</label>
+                            <input type="number" id="energy-price" value="55" min="20" max="100" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="water-price">Water Price (USD/m³):</label>
+                            <input type="number" id="water-price" value="0.3" min="0.1" max="2" step="0.01">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="olmos-energy">Olmos Energy Generation (GWh/year):</label>
+                            <input type="number" id="olmos-energy" value="0" min="0" max="5000" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="olmos-water">Olmos Water Volume (million m³/year):</label>
+                            <input type="number" id="olmos-water" value="1000" min="0" max="5000" step="10">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="poechos-energy">Poechos Energy Generation (GWh/year):</label>
+                            <input type="number" id="poechos-energy" value="2640" min="0" max="5000" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="poechos-water">Poechos Water Volume (million m³/year):</label>
+                            <input type="number" id="poechos-water" value="1000" min="0" max="5000" step="10">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="pampas-energy">Pampas Energy Generation (GWh/year):</label>
+                            <input type="number" id="pampas-energy" value="2640" min="0" max="5000" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="pampas-water">Pampas Water Volume (million m³/year):</label>
+                            <input type="number" id="pampas-water" value="1000" min="0" max="5000" step="10">
+                        </div>
+                    </div>
+                    <div class="resource-input-row">
+                        <div class="form-group">
+                            <label for="operating-cost">Operating Costs (% of revenue):</label>
+                            <input type="number" id="operating-cost" value="15" min="5" max="50" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenance-cost">Maintenance Costs (% of revenue):</label>
+                            <input type="number" id="maintenance-cost" value="10" min="5" max="30" step="1">
+                        </div>
+                    </div>
+                    <button id="calculate-profit" class="btn">Calculate Profitability</button>
+                </div>
+                
+                <div class="resource-grid" id="resource-grid">
+                    <!-- Resource cards will be generated dynamically with JavaScript -->
+                </div>
+                
+                <div class="total-profit" id="total-profit" style="display: none;">
+                    <h3>Estimated Annual Net Profitability</h3>
+                    <div class="amount" id="total-profit-amount">$0</div>
+                </div>
+                
+                <div class="payback-period" id="payback-period" style="display: none;">
+                    <h3>Investment Payback Period</h3>
+                    <div class="amount" id="payback-period-amount">0 years</div>
+                </div>
+                
+                <div class="resource-summary" id="resource-summary">
+                    <h3>Resource Profitability Summary</h3>
+                    <p>Click "Calculate Profitability" to see the results.</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="resourceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Impacto en la Generación de Energía | Impact on Energy Generation</h2>
+            
+            <div id="spanish-content">
+                <p>Los proyectos hidroenergéticos desarrollados por Propfastinvest Group Ltd. contribuirán significativamente a la matriz energética peruana:</p>
+                
+                <ul>
+                    <li>Generación adicional de <span class="impact-stat">1,200 MW</span> de capacidad instalada</li>
+                    <li>Producción anual estimada de <span class="impact-stat">5,200 GWh</span> de energía limpia</li>
+                    <li>Reducción de emisiones de CO₂ en <span class="impact-stat">2.1 millones de toneladas</span> anuales</li>
+                    <li>Disminución de la dependencia de combustibles fósiles en un <span class="impact-stat">15%</span></li>
+                    <li>Estabilización del precio de la energía en el mercado nacional</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>El proyecto Poechos, con su central hidroeléctrica, será uno de los más importantes del norte del país, aportando energía renovable y sostenible a la red nacional durante las próximas décadas.</p>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>The hydroelectric projects developed by Propfastinvest Group Ltd. will significantly contribute to the Peruvian energy matrix:</p>
+                
+                <ul>
+                    <li>Additional generation of <span class="impact-stat">1,200 MW</span> of installed capacity</li>
+                    <li>Estimated annual production of <span class="impact-stat">5,200 GWh</span> of clean energy</li>
+                    <li>Reduction of CO₂ emissions by <span class="impact-stat">2.1 million tons</span> annually</li>
+                    <li>Decrease in dependence on fossil fuels by <span class="impact-stat">15%</span></li>
+                    <li>Stabilization of energy prices in the national market</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>The Poechos project, with its hydroelectric power plant, will be one of the most important in the north of the country, providing renewable and sustainable energy to the national grid for the coming decades.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Impacto en la Gestión de Aguas | Impact on Water Management</h2>
+            
+            <div id="spanish-content">
+                <p>La implementación de estos proyectos por Propfastinvest Group Ltd. revolucionará la gestión de recursos hídricos en Perú:</p>
+                
+                <ul>
+                    <li>Almacenamiento adicional de <span class="impact-stat">1,800 millones de m³</span> de agua</li>
+                    <li>Mejora en la eficiencia de distribución de agua en un <span class="impact-stat">65%</span></li>
+                    <li>Reducción de pérdidas por filtración y evaporación en <span class="impact-stat">40%</span></li>
+                    <li>Implementación de tecnologías de monitoreo y control en tiempo real</li>
+                    <li>Creación de sistemas de alerta temprana ante inundaciones y sequías</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>El proyecto Pampas Verdes incluirá uno de los sistemas más avanzados de gestión inteligente del agua en América Latina, integrando IoT, IA y teledetección para optimizar el uso del recurso hídrico.</p>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>The implementation of these projects by Propfastinvest Group Ltd. will revolutionize water resource management in Peru:</p>
+                
+                <ul>
+                    <li>Additional storage of <span class="impact-stat">1.8 billion m³</span> of water</li>
+                    <li>Improvement in water distribution efficiency by <span class="impact-stat">65%</span></li>
+                    <li>Reduction of losses from filtration and evaporation by <span class="impact-stat">40%</span></li>
+                    <li>Implementation of real-time monitoring and control technologies</li>
+                    <li>Creation of early warning systems for floods and droughts</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>The Pampas Verdes project will include one of the most advanced intelligent water management systems in Latin America, integrating IoT, AI, and remote sensing to optimize the use of water resources.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Impacto en las Comunicaciones | Impact on Communications</h2>
+            
+            <div id="spanish-content">
+                <p>Los proyectos de infraestructura de Propfastinvest Group Ltd. incluirán importantes mejoras en las comunicaciones:</p>
+                
+                <ul>
+                    <li>Despliegue de <span class="impact-stat">850 km</span> de fibra óptica en zonas rurales</li>
+                    <li>Construcción de <span class="impact-stat">120</span> nuevas torres de telecomunicaciones</li>
+                    <li>Ampliación de la cobertura de internet de alta velocidad a <span class="impact-stat">500,000</span> nuevos usuarios</li>
+                    <li>Implementación de sistemas de comunicación de emergencia</li>
+                    <li>Mejora de la conectividad entre centros urbanos y zonas productivas</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>La mejora en las comunicaciones facilitará la implementación de agricultura de precisión, telemedicina, educación a distancia y el desarrollo de nuevas empresas en las zonas beneficiadas por los proyectos.</p>
+                </div>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>Propfastinvest Group Ltd.'s infrastructure projects will include significant improvements in communications:</p>
+                
+                <ul>
+                    <li>Deployment of <span class="impact-stat">850 km</span> of fiber optics in rural areas</li>
+                    <li>Construction of <span class="impact-stat">120</span> new telecommunications towers</li>
+                    <li>Expansion of high-speed internet coverage to <span class="impact-stat">500,000</span> new users</li>
+                    <li>Implementation of emergency communication systems</li>
+                    <li>Improvement of connectivity between urban centers and productive areas</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p>The improvement in communications will facilitate the implementation of precision agriculture, telemedicine, distance education, and the development of new businesses in the areas benefited by the projects.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Conclusiones | Conclusions</h2>
+            
+            <div id="spanish-content">
+                <p>Los proyectos Poechos, Pampas Verdes y Olmos Tinajones, ejecutados por Propfastinvest Group Ltd., representan una transformación integral para el desarrollo de Perú. La inversión total de $16,134 millones no solo generará beneficios económicos inmediatos, sino que sentará las bases para un crecimiento sostenible en las décadas venideras.</p>
+                
+                <div class="highlight">
+                    <p>El impacto multifacético de estos proyectos en la economía, agricultura, energía, gestión de aguas y comunicaciones, posicionará a Perú como un líder regional en infraestructura sostenible y desarrollo inclusivo.</p>
+                </div>
+                
+                <p>La sinergia entre estos proyectos permitirá maximizar los beneficios y crear un efecto multiplicador que trascenderá las regiones directamente intervenidas, beneficiando a toda la nación peruana.</p>
+            </div>
+            
+            <div id="english-content" class="hidden">
+                <p>The Poechos, Pampas Verdes, and Olmos Tinajones projects, executed by Propfastinvest Group Ltd., represent a comprehensive transformation for Peru's development. The total investment of $16,134 million will not only generate immediate economic benefits but will also lay the foundations for sustainable growth in the coming decades.</p>
+                
+                <div class="highlight">
+                    <p>The multifaceted impact of these projects on the economy, agriculture, energy, water management, and communications will position Peru as a regional leader in sustainable infrastructure and inclusive development.</p>
+                </div>
+                
+                <p>The synergy between these projects will maximize benefits and create a multiplier effect that will transcend the directly intervened regions, benefiting the entire Peruvian nation.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div id="spanish-footer">
+            <p>&copy; 2025 Propfastinvest Group Ltd. Todos los derechos reservados.</p>
+        </div>
+        <div id="english-footer" class="hidden">
+            <p>&copy; 2025 Propfastinvest Group Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Función para imprimir el documento
+            document.getElementById('print-button').addEventListener('click', function() {
+                window.print();
+            });
+            
+            const languageToggle = document.getElementById('language-toggle');
+            const spanishHeader = document.getElementById('spanish-header');
+            const englishHeader = document.getElementById('english-header');
+            const spanishFooter = document.getElementById('spanish-footer');
+            const englishFooter = document.getElementById('english-footer');
+            
+            // Obtener todos los elementos de contenido en español e inglés
+            const spanishContents = document.querySelectorAll('#spanish-content');
+            const englishContents = document.querySelectorAll('#english-content');
+            
+            // Función para inicializar la calculadora
+            function initCalculator() {
+                // Datos de los proyectos
+                const projectData = {
+                    all: { investment: 16134, currency: 'USD' },
+                    olmos: { investment: 2990, currency: 'USD' },
+                    poechos: { investment: 5630, currency: 'EUR' },
+                    pampas: { investment: 6541, currency: 'EUR' }
+                };
+                
+                // Tipo de cambio
+                const exchangeRate = 1.08; // 1 EUR = 1.08 USD
+                
+                let currentCurrency = 'EUR';
+                let chartInstance = null;
+                
+                const calculateBtn = document.getElementById('calculate-btn');
+                const resultsDiv = document.getElementById('results');
+                const eurBtn = document.getElementById('eur-btn');
+                const usdBtn = document.getElementById('usd-btn');
+                
+                // Evento para el botón de calcular
+                calculateBtn.addEventListener('click', calculateGreenBonds);
+                
+                // Eventos para los botones de moneda
+                eurBtn.addEventListener('click', function() {
+                    currentCurrency = 'EUR';
+                    eurBtn.classList.add('active');
+                    usdBtn.classList.remove('active');
+                    if (resultsDiv.innerHTML !== '<p>Haga clic en "Calcular" para ver los resultados.</p>' && 
+                        resultsDiv.innerHTML !== '<p>Click "Calculate" to see the results.</p>') {
+                        calculateGreenBonds();
+                    }
+                });
+                
+                usdBtn.addEventListener('click', function() {
+                    currentCurrency = 'USD';
+                    usdBtn.classList.add('active');
+                    eurBtn.classList.remove('active');
+                    if (resultsDiv.innerHTML !== '<p>Haga clic en "Calcular" para ver los resultados.</p>' && 
+                        resultsDiv.innerHTML !== '<p>Click "Calculate" to see the results.</p>') {
+                        calculateGreenBonds();
+                    }
+                });
+                
+                function calculateGreenBonds() {
+                    const project = document.getElementById('project-select').value;
+                    const bondPercentage = parseFloat(document.getElementById('bond-percentage').value) / 100;
+                    const bondTerm = parseInt(document.getElementById('bond-term').value);
+                    const interestRate = parseFloat(document.getElementById('interest-rate').value) / 100;
+                    const annualReturn = parseFloat(document.getElementById('annual-return').value) / 100;
+                    
+                    // Obtener datos del proyecto seleccionado
+                    const projectInfo = projectData[project];
+                    let investment = projectInfo.investment;
+                    
+                    // Convertir todo a la moneda seleccionada
+                    if (projectInfo.currency === 'EUR' && currentCurrency === 'USD') {
+                        investment = investment * exchangeRate;
+                    } else if (projectInfo.currency === 'USD' && currentCurrency === 'EUR') {
+                        investment = investment / exchangeRate;
+                    }
+                    
+                    // Cálculos
+                    const bondVolume = investment * bondPercentage;
+                    const annualInterest = bondVolume * interestRate;
+                    const annualProfit = bondVolume * annualReturn;
+                    const netImpact = annualProfit - annualInterest;
+                    const totalProfit = annualProfit * bondTerm;
+                    const totalInterest = annualInterest * bondTerm;
+                    const totalNetImpact = totalProfit - totalInterest;
+                    
+                    // Mostrar resultados
+                    const isSpanish = !document.getElementById('spanish-content').classList.contains('hidden');
+                    
+                    let resultsHTML = `
+                        <h3>${isSpanish ? 'Resultados del Cálculo' : 'Calculation Results'}</h3>
+                        <table class="investment-table">
+                            <tr>
+                                <th>${isSpanish ? 'Concepto' : 'Concept'}</th>
+                                <th>${isSpanish ? 'Valor Anual' : 'Annual Value'}</th>
+                                <th>${isSpanish ? 'Valor Total (' + bondTerm + ' años)' : 'Total Value (' + bondTerm + ' years)'}</th>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Volumen de Bonos Verdes' : 'Green Bond Volume'}</td>
+                                <td>-</td>
+                                <td>${bondVolume.toFixed(2)} ${currentCurrency}M</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Intereses Anuales' : 'Annual Interest'}</td>
+                                <td>${annualInterest.toFixed(2)} ${currentCurrency}M</td>
+                                <td>${totalInterest.toFixed(2)} ${currentCurrency}M</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Retorno Anual Esperado' : 'Expected Annual Return'}</td>
+                                <td>${annualProfit.toFixed(2)} ${currentCurrency}M</td>
+                                <td>${totalProfit.toFixed(2)} ${currentCurrency}M</td>
+                            </tr>
+                            <tr>
+                                <td><strong>${isSpanish ? 'Impacto Neto' : 'Net Impact'}</strong></td>
+                                <td><strong>${netImpact >= 0 ? '+' : ''}${netImpact.toFixed(2)} ${currentCurrency}M</strong></td>
+                                <td><strong>${totalNetImpact >= 0 ? '+' : ''}${totalNetImpact.toFixed(2)} ${currentCurrency}M</strong></td>
+                            </tr>
+                        </table>
+                        <div class="highlight">
+                            <p>${isSpanish ? 'El impacto en la cuenta de explotación anual sería de ' : 'The annual impact on the income statement would be '}
+                            <strong>${netImpact >= 0 ? '+' : ''}${netImpact.toFixed(2)} ${currentCurrency}M</strong>
+                            ${isSpanish ? ' y a ' : ' and '}
+                            <strong>${totalNetImpact >= 0 ? '+' : ''}${totalNetImpact.toFixed(2)} ${currentCurrency}M</strong>
+                            ${isSpanish ? ' durante todo el plazo de los bonos (' + bondTerm + ' años).' : ' over the entire bond term (' + bondTerm + ' years).'}</p>
+                        </div>
+                    `;
+                    
+                    resultsDiv.innerHTML = resultsHTML;
+                    
+                    // Crear gráfico de impacto
+                    createImpactChart(bondVolume, annualInterest, annualProfit, netImpact, isSpanish);
+                }
+                
+                function createImpactChart(bondVolume, annualInterest, annualProfit, netImpact, isSpanish) {
+                    const ctx = document.getElementById('impactChart').getContext('2d');
+                    
+                    // Destruir el gráfico anterior si existe
+                    if (chartInstance) {
+                        chartInstance.destroy();
+                    }
+                    
+                    chartInstance = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: [
+                                isSpanish ? 'Volumen de Bonos' : 'Bond Volume',
+                                isSpanish ? 'Intereses Anuales' : 'Annual Interest',
+                                isSpanish ? 'Retorno Anual' : 'Annual Return',
+                                isSpanish ? 'Impacto Neto' : 'Net Impact'
+                            ],
+                            datasets: [{
+                                label: isSpanish ? `Valores en ${currentCurrency}M` : `Values in ${currentCurrency}M`,
+                                data: [bondVolume, annualInterest, annualProfit, netImpact],
+                                backgroundColor: [
+                                    'rgba(54, 162, 235, 0.6)',
+                                    'rgba(255, 99, 132, 0.6)',
+                                    'rgba(75, 192, 192, 0.6)',
+                                    netImpact >= 0 ? 'rgba(75, 192, 192, 0.8)' : 'rgba(255, 99, 132, 0.8)'
+                                ],
+                                borderColor: [
+                                    'rgba(54, 162, 235, 1)',
+                                    'rgba(255, 99, 132, 1)',
+                                    'rgba(75, 192, 192, 1)',
+                                    netImpact >= 0 ? 'rgba(75, 192, 192, 1)' : 'rgba(255, 99, 132, 1)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: `${currentCurrency}M`
+                                    }
+                                }
+                            },
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: isSpanish ? 'Impacto Financiero de los Bonos Verdes' : 'Financial Impact of Green Bonds'
+                                },
+                                legend: {
+                                    display: false
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+            
+            // Función para inicializar la sección de cultivos
+            function initCropsSection() {
+                // Datos de cultivos
+                const cropsData = {
+                    cacao: {
+                        name: { es: "Cacao", en: "Cocoa" },
+                        yield: { es: "0.8-1.2 ton/ha", en: "0.8-1.2 ton/ha" },
+                        price: { es: "$3,500-4,500/ton", en: "$3,500-4,500/ton" },
+                        investment: { es: "$5,000-7,000/ha", en: "$5,000-7,000/ha" },
+                        profitability: { es: "Alta (25-35%)", en: "High (25-35%)" },
+                        harvest: { es: "3-5 años", en: "3-5 years" },
+                        requirements: { 
+                            es: "Suelos bien drenados, pH 6.0-7.5, temperatura 21-32°C, humedad relativa 70-80%", 
+                            en: "Well-drained soils, pH 6.0-7.5, temperature 21-32°C, relative humidity 70-80%" 
+                        },
+                        profitClass: "high-profitability",
+                        image: "https://picsum.photos/seed/cacao/300/200.jpg"
+                    },
+                    cafe: {
+                        name: { es: "Café", en: "Coffee" },
+                        yield: { es: "0.8-1.5 ton/ha", en: "0.8-1.5 ton/ha" },
+                        price: { es: "$3,000-5,000/ton", en: "$3,000-5,000/ton" },
+                        investment: { es: "$6,000-8,000/ha", en: "$6,000-8,000/ha" },
+                        profitability: { es: "Alta (20-30%)", en: "High (20-30%)" },
+                        harvest: { es: "3-4 años", en: "3-4 years" },
+                        requirements: { 
+                            es: "Altitud 800-2,000 msnm, temperatura 15-24°C, precipitación 1,200-2,000 mm/año", 
+                            en: "Altitude 800-2,000 masl, temperature 15-24°C, rainfall 1,200-2,000 mm/year" 
+                        },
+                        profitClass: "high-profitability",
+                        image: "https://picsum.photos/seed/coffee/300/200.jpg"
+                    },
+                    palta: {
+                        name: { es: "Palta (Aguacate)", en: "Avocado" },
+                        yield: { es: "8-12 ton/ha", en: "8-12 ton/ha" },
+                        price: { es: "$1,200-1,800/ton", en: "$1,200-1,800/ton" },
+                        investment: { es: "$7,000-10,000/ha", en: "$7,000-10,000/ha" },
+                        profitability: { es: "Alta (30-40%)", en: "High (30-40%)" },
+                        harvest: { es: "3-4 años", en: "3-4 years" },
+                        requirements: { 
+                            es: "Suelos profundos y bien drenados, pH 5.5-7.0, temperatura 15-30°C", 
+                            en: "Deep and well-drained soils, pH 5.5-7.0, temperature 15-30°C" 
+                        },
+                        profitClass: "high-profitability",
+                        image: "https://picsum.photos/seed/avocado/300/200.jpg"
+                    },
+                    arandanos: {
+                        name: { es: "Arándanos", en: "Blueberries" },
+                        yield: { es: "5-8 ton/ha", en: "5-8 ton/ha" },
+                        price: { es: "$4,000-6,000/ton", en: "$4,000-6,000/ton" },
+                        investment: { es: "$15,000-20,000/ha", en: "$15,000-20,000/ha" },
+                        profitability: { es: "Alta (25-35%)", en: "High (25-35%)" },
+                        harvest: { es: "2-3 años", en: "2-3 years" },
+                        requirements: { 
+                            es: "Suelos ácidos (pH 4.2-5.5), alta materia orgánica, frío invernal", 
+                            en: "Acidic soils (pH 4.2-5.5), high organic matter, winter cold" 
+                        },
+                        profitClass: "high-profitability",
+                        image: "https://picsum.photos/seed/blueberries/300/200.jpg"
+                    },
+                    esparragos: {
+                        name: { es: "Espárragos", en: "Asparagus" },
+                        yield: { es: "3-5 ton/ha", en: "3-5 ton/ha" },
+                        price: { es: "$2,500-3,500/ton", en: "$2,500-3,500/ton" },
+                        investment: { es: "$8,000-12,000/ha", en: "$8,000-12,000/ha" },
+                        profitability: { es: "Media (15-25%)", en: "Medium (15-25%)" },
+                        harvest: { es: "2-3 años", en: "2-3 years" },
+                        requirements: { 
+                            es: "Suelos arenosos, bien drenados, pH 6.5-7.5, clima templado", 
+                            en: "Sandy, well-drained soils, pH 6.5-7.5, temperate climate" 
+                        },
+                        profitClass: "medium-profitability",
+                        image: "https://picsum.photos/seed/asparagus/300/200.jpg"
+                    },
+                    uva: {
+                        name: { es: "Uva", en: "Grapes" },
+                        yield: { es: "15-25 ton/ha", en: "15-25 ton/ha" },
+                        price: { es: "$800-1,200/ton", en: "$800-1,200/ton" },
+                        investment: { es: "$10,000-15,000/ha", en: "$10,000-15,000/ha" },
+                        profitability: { es: "Media (15-25%)", en: "Medium (15-25%)" },
+                        harvest: { es: "2-3 años", en: "2-3 years" },
+                        requirements: { 
+                            es: "Suelos profundos, pH 5.5-7.0, clima seco con alta insolación", 
+                            en: "Deep soils, pH 5.5-7.0, dry climate with high sunshine" 
+                        },
+                        profitClass: "medium-profitability",
+                        image: "https://picsum.photos/seed/grapes/300/200.jpg"
+                    },
+                    mango: {
+                        name: { es: "Mango", en: "Mango" },
+                        yield: { es: "10-20 ton/ha", en: "10-20 ton/ha" },
+                        price: { es: "$600-900/ton", en: "$600-900/ton" },
+                        investment: { es: "$4,000-6,000/ha", en: "$4,000-6,000/ha" },
+                        profitability: { es: "Media (15-25%)", en: "Medium (15-25%)" },
+                        harvest: { es: "3-5 años", en: "3-5 years" },
+                        requirements: { 
+                            es: "Suelos bien drenados, pH 5.5-7.5, temperatura 24-30°C", 
+                            en: "Well-drained soils, pH 5.5-7.5, temperature 24-30°C" 
+                        },
+                        profitClass: "medium-profitability",
+                        image: "https://picsum.photos/seed/mango/300/200.jpg"
+                    },
+                    quinua: {
+                        name: { es: "Quinua", en: "Quinoa" },
+                        yield: { es: "0.8-1.5 ton/ha", en: "0.8-1.5 ton/ha" },
+                        price: { es: "$2,000-3,000/ton", en: "$2,000-3,000/ton" },
+                        investment: { es: "$1,500-2,500/ha", en: "$1,500-2,500/ha" },
+                        profitability: { es: "Media (20-30%)", en: "Medium (20-30%)" },
+                        harvest: { es: "4-6 meses", en: "4-6 months" },
+                        requirements: { 
+                            es: "Suelos bien drenados, pH 6.0-8.5, tolerante a sequía", 
+                            en: "Well-drained soils, pH 6.0-8.5, drought tolerant" 
+                        },
+                        profitClass: "medium-profitability",
+                        image: "https://picsum.photos/seed/quinoa/300/200.jpg"
+                    },
+                    maiz: {
+                        name: { es: "Maíz Morado", en: "Purple Corn" },
+                        yield: { es: "3-5 ton/ha", en: "3-5 ton/ha" },
+                        price: { es: "$800-1,200/ton", en: "$800-1,200/ton" },
+                        investment: { es: "$1,500-2,500/ha", en: "$1,500-2,500/ha" },
+                        profitability: { es: "Baja (10-20%)", en: "Low (10-20%)" },
+                        harvest: { es: "6-7 meses", en: "6-7 months" },
+                        requirements: { 
+                            es: "Suelos fértiles, pH 6.0-7.5, temperatura 15-27°C", 
+                            en: "Fertile soils, pH 6.0-7.5, temperature 15-27°C" 
+                        },
+                        profitClass: "low-profitability",
+                        image: "https://picsum.photos/seed/purplecorn/300/200.jpg"
+                    },
+                    alcachofa: {
+                        name: { es: "Alcachofa", en: "Artichoke" },
+                        yield: { es: "4-8 ton/ha", en: "4-8 ton/ha" },
+                        price: { es: "$1,000-1,500/ton", en: "$1,000-1,500/ton" },
+                        investment: { es: "$3,000-5,000/ha", en: "$3,000-5,000/ha" },
+                        profitability: { es: "Media (15-25%)", en: "Medium (15-25%)" },
+                        harvest: { es: "6-8 meses", en: "6-8 months" },
+                        requirements: { 
+                            es: "Suelos profundos, pH 6.5-7.5, clima templado", 
+                            en: "Deep soils, pH 6.5-7.5, temperate climate" 
+                        },
+                        profitClass: "medium-profitability",
+                        image: "https://picsum.photos/seed/artichoke/300/200.jpg"
+                    }
+                };
+                
+                let cropChartInstance = null;
+                const cropCompare = document.getElementById('crop-compare');
+                const cropGrid = document.getElementById('crop-grid');
+                const cropDetails = document.getElementById('crop-details');
+                
+                // Función para generar las tarjetas de cultivos
+                function generateCropCards(selectedCrop = 'all') {
+                    const isSpanish = !document.getElementById('spanish-content').classList.contains('hidden');
+                    let html = '';
+                    
+                    for (const [key, crop] of Object.entries(cropsData)) {
+                        if (selectedCrop === 'all' || selectedCrop === key) {
+                            html += `
+                                <div class="crop-card" data-crop="${key}">
+                                    <img src="${crop.image}" alt="${crop.name[isSpanish ? 'es' : 'en']}">
+                                    <h4>${crop.name[isSpanish ? 'es' : 'en']}</h4>
+                                    <div class="crop-stat"><strong>${isSpanish ? 'Rendimiento:' : 'Yield:'}</strong> ${crop.yield[isSpanish ? 'es' : 'en']}</div>
+                                    <div class="crop-stat"><strong>${isSpanish ? 'Precio:' : 'Price:'}</strong> ${crop.price[isSpanish ? 'es' : 'en']}</div>
+                                    <div class="crop-stat"><strong>${isSpanish ? 'Inversión:' : 'Investment:'}</strong> ${crop.investment[isSpanish ? 'es' : 'en']}</div>
+                                    <div class="crop-profitability ${crop.profitClass}">
+                                        ${isSpanish ? 'Rentabilidad:' : 'Profitability:'} ${crop.profitability[isSpanish ? 'es' : 'en']}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    }
+                    
+                    cropGrid.innerHTML = html;
+                    
+                    // Añadir evento click a las tarjetas
+                    document.querySelectorAll('.crop-card').forEach(card => {
+                        card.addEventListener('click', function() {
+                            const cropKey = this.getAttribute('data-crop');
+                            showCropDetails(cropKey);
+                        });
+                    });
+                }
+                
+                // Función para mostrar detalles de un cultivo
+                function showCropDetails(cropKey) {
+                    const crop = cropsData[cropKey];
+                    const isSpanish = !document.getElementById('spanish-content').classList.contains('hidden');
+                    
+                    let html = `
+                        <h3>${isSpanish ? 'Detalles de' : 'Details of'} ${crop.name[isSpanish ? 'es' : 'en']}</h3>
+                        <table class="crop-details">
+                            <tr>
+                                <th>${isSpanish ? 'Característica' : 'Feature'}</th>
+                                <th>${isSpanish ? 'Valor' : 'Value'}</th>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Rendimiento' : 'Yield'}</td>
+                                <td>${crop.yield[isSpanish ? 'es' : 'en']}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Precio de Mercado' : 'Market Price'}</td>
+                                <td>${crop.price[isSpanish ? 'es' : 'en']}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Inversión Inicial' : 'Initial Investment'}</td>
+                                <td>${crop.investment[isSpanish ? 'es' : 'en']}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Rentabilidad Estimada' : 'Estimated Profitability'}</td>
+                                <td>${crop.profitability[isSpanish ? 'es' : 'en']}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Tiempo de Cosecha' : 'Harvest Time'}</td>
+                                <td>${crop.harvest[isSpanish ? 'es' : 'en']}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Requerimientos' : 'Requirements'}</td>
+                                <td>${crop.requirements[isSpanish ? 'es' : 'en']}</td>
+                            </tr>
+                        </table>
+                    `;
+                    
+                    cropDetails.innerHTML = html;
+                    
+                    // Actualizar el gráfico
+                    updateCropChart(cropKey);
+                }
+                
+                // Función para actualizar el gráfico de cultivos
+                function updateCropChart(selectedCrop = 'all') {
+                    const ctx = document.getElementById('cropChart').getContext('2d');
+                    const isSpanish = !document.getElementById('spanish-content').classList.contains('hidden');
+                    
+                    // Destruir el gráfico anterior si existe
+                    if (cropChartInstance) {
+                        cropChartInstance.destroy();
+                    }
+                    
+                    let labels = [];
+                    let data = [];
+                    let backgroundColors = [];
+                    
+                    if (selectedCrop === 'all') {
+                        // Mostrar todos los cultivos
+                        for (const [key, crop] of Object.entries(cropsData)) {
+                            labels.push(crop.name[isSpanish ? 'es' : 'en']);
+                            
+                            // Extraer el valor medio de rentabilidad
+                            const profitabilityText = crop.profitability[isSpanish ? 'es' : 'en'];
+                            const match = profitabilityText.match(/(\d+)-(\d+)/);
+                            const avgProfitability = match ? (parseInt(match[1]) + parseInt(match[2])) / 2 : 0;
+                            data.push(avgProfitability);
+                            
+                            // Asignar color según rentabilidad
+                            if (crop.profitClass === 'high-profitability') {
+                                backgroundColors.push('rgba(75, 192, 192, 0.7)');
+                            } else if (crop.profitClass === 'medium-profitability') {
+                                backgroundColors.push('rgba(255, 206, 86, 0.7)');
+                            } else {
+                                backgroundColors.push('rgba(255, 99, 132, 0.7)');
+                            }
+                        }
+                    } else {
+                        // Mostrar detalles del cultivo seleccionado
+                        const crop = cropsData[selectedCrop];
+                        
+                        // Extraer valores de rendimiento, precio e inversión
+                        const yieldMatch = crop.yield[isSpanish ? 'es' : 'en'].match(/(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)/);
+                        const avgYield = yieldMatch ? (parseFloat(yieldMatch[1]) + parseFloat(yieldMatch[2])) / 2 : 0;
+                        
+                        const priceMatch = crop.price[isSpanish ? 'es' : 'en'].match(/\$(\d+(?:,\d+)?(?:\.\d+)?)-\$(\d+(?:,\d+)?(?:\.\d+)?)/);
+                        const avgPrice = priceMatch ? (parseFloat(priceMatch[1].replace(',', '')) + parseFloat(priceMatch[2].replace(',', ''))) / 2 : 0;
+                        
+                        const investmentMatch = crop.investment[isSpanish ? 'es' : 'en'].match(/\$(\d+(?:,\d+)?(?:\.\d+)?)-\$(\d+(?:,\d+)?(?:\.\d+)?)/);
+                        const avgInvestment = investmentMatch ? (parseFloat(investmentMatch[1].replace(',', '')) + parseFloat(investmentMatch[2].replace(',', ''))) / 2 : 0;
+                        
+                        // Calcular ingresos y rentabilidad
+                        const revenue = avgYield * avgPrice;
+                        const profit = revenue - avgInvestment;
+                        const profitability = (profit / avgInvestment) * 100;
+                        
+                        labels = [
+                            isSpanish ? 'Rendimiento (ton/ha)' : 'Yield (ton/ha)',
+                            isSpanish ? 'Precio ($/ton)' : 'Price ($/ton)',
+                            isSpanish ? 'Inversión ($/ha)' : 'Investment ($/ha)',
+                            isSpanish ? 'Ingresos ($/ha)' : 'Revenue ($/ha)',
+                            isSpanish ? 'Beneficio ($/ha)' : 'Profit ($/ha)',
+                            isSpanish ? 'Rentabilidad (%)' : 'Profitability (%)'
+                        ];
+                        
+                        data = [avgYield, avgPrice, avgInvestment, revenue, profit, profitability];
+                        backgroundColors = [
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 159, 64, 0.7)',
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)',
+                            'rgba(255, 206, 86, 0.7)'
+                        ];
+                    }
+                    
+                    cropChartInstance = new Chart(ctx, {
+                        type: selectedCrop === 'all' ? 'bar' : 'radar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: selectedCrop === 'all' 
+                                    ? (isSpanish ? 'Rentabilidad (%)' : 'Profitability (%)') 
+                                    : (isSpanish ? 'Indicadores' : 'Indicators'),
+                                data: data,
+                                backgroundColor: backgroundColors,
+                                borderColor: backgroundColors.map(color => color.replace('0.7', '1')),
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: selectedCrop === 'all' ? {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: isSpanish ? 'Rentabilidad (%)' : 'Profitability (%)'
+                                    }
+                                }
+                            } : {},
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: selectedCrop === 'all' 
+                                        ? (isSpanish ? 'Rentabilidad Comparativa de Cultivos' : 'Comparative Crop Profitability') 
+                                        : (isSpanish ? `Análisis Detallado de ${cropsData[selectedCrop].name.es}` : `Detailed Analysis of ${cropsData[selectedCrop].name.en}`)
+                                },
+                                legend: {
+                                    display: false
+                                }
+                            }
+                        }
+                    });
+                }
+                
+                // Evento para el selector de cultivos
+                cropCompare.addEventListener('change', function() {
+                    const selectedCrop = this.value;
+                    generateCropCards(selectedCrop);
+                    
+                    if (selectedCrop === 'all') {
+                        cropDetails.innerHTML = `
+                            <h3>${!document.getElementById('spanish-content').classList.contains('hidden') ? 'Detalles de Rentabilidad por Cultivo' : 'Crop Profitability Details'}</h3>
+                            <p>${!document.getElementById('spanish-content').classList.contains('hidden') ? 'Seleccione un cultivo en las tarjetas para ver un análisis detallado.' : 'Select a crop in the cards to see a detailed analysis.'}</p>
+                        `;
+                        updateCropChart('all');
+                    } else {
+                        showCropDetails(selectedCrop);
+                    }
+                });
+                
+                // Generar tarjetas iniciales
+                generateCropCards('all');
+                updateCropChart('all');
+            }
+            
+            // Función para inicializar la sección de infraestructura social
+            function initInfrastructureSection() {
+                const calculateInfraBtn = document.getElementById('calculate-infra');
+                const infraGrid = document.getElementById('infra-grid');
+                const infraSummary = document.getElementById('infra-summary');
+                const totalCostDiv = document.getElementById('total-cost');
+                const totalCostAmount = document.getElementById('total-cost-amount');
+                const chartTabs = document.querySelectorAll('.chart-tab');
+                const chartContents = document.querySelectorAll('.chart-content');
+                
+                let infraChartUnitsInstance = null;
+                let infraChartCostsInstance = null;
+                
+                // Evento para el botón de calcular infraestructura
+                calculateInfraBtn.addEventListener('click', calculateInfrastructure);
+                
+                // Eventos para las pestañas de gráficos
+                chartTabs.forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        const chartType = this.getAttribute('data-chart');
+                        
+                        // Actualizar pestañas activas
+                        chartTabs.forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Actualizar contenidos activos
+                        chartContents.forEach(content => {
+                            content.classList.remove('active');
+                            if (content.id === `${chartType}-chart`) {
+                                content.classList.add('active');
+                            }
+                        });
+                    });
+                });
+                
+                function calculateInfrastructure() {
+                    const populationDensity = parseFloat(document.getElementById('population-density').value);
+                    const familySize = parseFloat(document.getElementById('family-size').value);
+                    const areaHectares = parseFloat(document.getElementById('area-hectares').value);
+                    const urbanPercentage = parseFloat(document.getElementById('urban-percentage').value) / 100;
+                    
+                    // Convertir hectáreas a km²
+                    const areaKm2 = areaHectares / 100;
+                    
+                    // Calcular población total
+                    const totalPopulation = Math.round(areaKm2 * populationDensity);
+                    
+                    // Calcular población urbana y rural
+                    const urbanPopulation = Math.round(totalPopulation * urbanPercentage);
+                    const ruralPopulation = totalPopulation - urbanPopulation;
+                    
+                    // Calcular número de familias
+                    const totalFamilies = Math.round(totalPopulation / familySize);
+                    const urbanFamilies = Math.round(urbanPopulation / familySize);
+                    const ruralFamilies = Math.round(ruralPopulation / familySize);
+                    
+                    // Calcular infraestructura médica
+                    // Estándar: 1 hospital por cada 50,000 habitantes, 1 centro de salud por cada 10,000 habitantes
+                    const hospitals = Math.ceil(totalPopulation / 50000);
+                    const healthCenters = Math.ceil(totalPopulation / 10000);
+                    
+                    // Calcular infraestructura educativa
+                    // Estándar: 1 escuela primaria por cada 1,000 estudiantes, 1 secundaria por cada 1,500 estudiantes
+                    // Asumiendo 25% de la población en edad escolar primaria y 20% en edad escolar secundaria
+                    const primaryStudents = Math.round(totalPopulation * 0.25);
+                    const secondaryStudents = Math.round(totalPopulation * 0.20);
+                    const primarySchools = Math.ceil(primaryStudents / 1000);
+                    const secondarySchools = Math.ceil(secondaryStudents / 1500);
+                    
+                    // Centros de formación profesional: 1 por cada 20,000 habitantes en edad de trabajar (60% de la población)
+                    const workingAgePopulation = Math.round(totalPopulation * 0.60);
+                    const trainingCenters = Math.ceil(workingAgePopulation / 20000);
+                    
+                    // Calcular infraestructura deportiva
+                    // Estándar: 1 centro deportivo por cada 10,000 habitantes
+                    const sportsCenters = Math.ceil(totalPopulation / 10000);
+                    
+                    // Calcular viviendas sociales
+                    // Asumiendo necesidad de 1 vivienda por familia
+                    const socialHousing = totalFamilies;
+                    
+                    // Calcular bibliotecas
+                    // Estándar: 1 biblioteca por cada 15,000 habitantes
+                    const libraries = Math.ceil(totalPopulation / 15000);
+                    
+                    // Calcular infraestructura vial
+                    // Estándar: 1 km de carretera por cada 2 km² de área
+                    const roadKm = Math.round(areaKm2 / 2);
+                    
+                    // Calcular infraestructura de transporte público
+                    // Estándar: 1 km de transporte público por cada 1,000 habitantes urbanos
+                    const publicTransportKm = Math.round(urbanPopulation / 1000);
+                    
+                    // Calcular mercados municipales
+                    // Estándar: 1 mercado por cada 15,000 habitantes
+                    const municipalMarkets = Math.ceil(totalPopulation / 15000);
+                    
+                    // Calcular albergues para turistas
+                    // Estándar: 1 albergue por cada 10,000 habitantes
+                    const touristHostels = Math.ceil(totalPopulation / 10000);
+                    
+                    // Costos unitarios (en USD)
+                    const unitCosts = {
+                        hospital: 50000000,      // $50,000,000 por hospital
+                        healthCenter: 2000000,   // $2,000,000 por centro de salud
+                        primarySchool: 1500000,  // $1,500,000 por escuela primaria
+                        secondarySchool: 3000000, // $3,000,000 por escuela secundaria
+                        trainingCenter: 5000000, // $5,000,000 por centro de formación
+                        sportsCenter: 1000000,   // $1,000,000 por centro deportivo
+                        socialHousing: 20000,     // $20,000 por vivienda social
+                        library: 800000,         // $800,000 por biblioteca
+                        road: 1000000,           // $1,000,000 por km de carretera
+                        publicTransport: 500000,  // $500,000 por km de transporte público
+                        municipalMarket: 500000, // $500,000 por mercado municipal
+                        touristHostel: 1000000   // $1,000,000 por albergue turístico
+                    };
+                    
+                    // Calcular costos totales
+                    const hospitalCost = hospitals * unitCosts.hospital;
+                    const healthCenterCost = healthCenters * unitCosts.healthCenter;
+                    const primarySchoolCost = primarySchools * unitCosts.primarySchool;
+                    const secondarySchoolCost = secondarySchools * unitCosts.secondarySchool;
+                    const trainingCenterCost = trainingCenters * unitCosts.trainingCenter;
+                    const sportsCenterCost = sportsCenters * unitCosts.sportsCenter;
+                    const socialHousingCost = socialHousing * unitCosts.socialHousing;
+                    const libraryCost = libraries * unitCosts.library;
+                    const roadCost = roadKm * unitCosts.road;
+                    const publicTransportCost = publicTransportKm * unitCosts.publicTransport;
+                    const municipalMarketCost = municipalMarkets * unitCosts.municipalMarket;
+                    const touristHostelCost = touristHostels * unitCosts.touristHostel;
+                    
+                    // Calcular costo total
+                    const totalCost = hospitalCost + healthCenterCost + primarySchoolCost + 
+                                    secondarySchoolCost + trainingCenterCost + sportsCenterCost + 
+                                    socialHousingCost + libraryCost + roadCost + publicTransportCost +
+                                    municipalMarketCost + touristHostelCost;
+                    
+                    // Generar tarjetas de infraestructura
+                    const isSpanish = !document.getElementById('spanish-content').classList.contains('hidden');
+                    
+                    let infraCardsHTML = `
+                        <div class="infra-card">
+                            <div class="icon">🏥</div>
+                            <h3>${isSpanish ? 'Infraestructura Médica' : 'Medical Infrastructure'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Hospitales:' : 'Hospitals:'}</span>
+                                <span class="value">${hospitals}</span>
+                            </div>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Centros de Salud:' : 'Health Centers:'}</span>
+                                <span class="value">${healthCenters}</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${(hospitalCost + healthCenterCost).toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="infra-card">
+                            <div class="icon">🏫</div>
+                            <h3>${isSpanish ? 'Infraestructura Educativa' : 'Educational Infrastructure'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Escuelas Primarias:' : 'Primary Schools:'}</span>
+                                <span class="value">${primarySchools}</span>
+                            </div>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Escuelas Secundarias:' : 'Secondary Schools:'}</span>
+                                <span class="value">${secondarySchools}</span>
+                            </div>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Centros Formación:' : 'Training Centers:'}</span>
+                                <span class="value">${trainingCenters}</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${(primarySchoolCost + secondarySchoolCost + trainingCenterCost).toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="infra-card">
+                            <div class="icon">⚽</div>
+                            <h3>${isSpanish ? 'Instalaciones Deportivas' : 'Sports Facilities'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Centros Deportivos:' : 'Sports Centers:'}</span>
+                                <span class="value">${sportsCenters}</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${sportsCenterCost.toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="infra-card">
+                            <div class="icon">🏠</div>
+                            <h3>${isSpanish ? 'Viviendas Sociales' : 'Social Housing'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Unidades Necesarias:' : 'Required Units:'}</span>
+                                <span class="value">${socialHousing.toLocaleString()}</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${socialHousingCost.toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="infra-card">
+                            <div class="icon">📚</div>
+                            <h3>${isSpanish ? 'Bibliotecas' : 'Libraries'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Bibliotecas:' : 'Libraries:'}</span>
+                                <span class="value">${libraries}</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${libraryCost.toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="infra-card">
+                            <div class="icon">🛣️</div>
+                            <h3>${isSpanish ? 'Infraestructura Vial' : 'Road Infrastructure'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Carreteras (km):' : 'Roads (km):'}</span>
+                                <span class="value">${roadKm.toLocaleString()}</span>
+                            </div>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Transporte Público (km):' : 'Public Transport (km):'}</span>
+                                <span class="value">${publicTransportKm.toLocaleString()}</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${(roadCost + publicTransportCost).toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="infra-card">
+                            <div class="icon">🏪</div>
+                            <h3>${isSpanish ? 'Mercados Municipales' : 'Municipal Markets'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Mercados:' : 'Markets:'}</span>
+                                <span class="value">${municipalMarkets}</span>
+                            </div>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Puestos por mercado:' : 'Stalls per market:'}</span>
+                                <span class="value">50-100</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${municipalMarketCost.toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="infra-card">
+                            <div class="icon">🏨</div>
+                            <h3>${isSpanish ? 'Albergues Turísticos' : 'Tourist Hostels'}</h3>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Albergues:' : 'Hostels:'}</span>
+                                <span class="value">${touristHostels}</span>
+                            </div>
+                            <div class="infra-stat">
+                                <span class="label">${isSpanish ? 'Capacidad por albergue:' : 'Capacity per hostel:'}</span>
+                                <span class="value">40-50 personas</span>
+                            </div>
+                            <div class="infra-cost">
+                                ${isSpanish ? 'Costo:' : 'Cost:'} $${touristHostelCost.toLocaleString()}
+                            </div>
+                        </div>
+                    `;
+                    
+                    infraGrid.innerHTML = infraCardsHTML;
+                    
+                    // Mostrar costo total
+                    totalCostDiv.style.display = 'block';
+                    totalCostAmount.textContent = `$${totalCost.toLocaleString()}`;
+                    
+                    // Generar resumen de infraestructura
+                    let summaryHTML = `
+                        <h3>${isSpanish ? 'Resumen de Infraestructura Requerida' : 'Summary of Required Infrastructure'}</h3>
+                        <p>${isSpanish ? 'Basado en los parámetros ingresados, se estima una población total de ' : 'Based on the entered parameters, a total population of '}
+                        <strong>${totalPopulation.toLocaleString()}</strong> ${isSpanish ? 'personas, distribuidas en ' : 'people is estimated, distributed in '}
+                        <strong>${urbanPopulation.toLocaleString()}</strong> ${isSpanish ? 'en zonas urbanas y ' : 'in urban areas and '}
+                        <strong>${ruralPopulation.toLocaleString()}</strong> ${isSpanish ? 'en zonas rurales.' : 'in rural areas.'}</p>
+                        
+                        <table class="infra-summary">
+                            <tr>
+                                <th>${isSpanish ? 'Tipo de Infraestructura' : 'Infrastructure Type'}</th>
+                                <th>${isSpanish ? 'Unidades Requeridas' : 'Required Units'}</th>
+                                <th>${isSpanish ? 'Costo Unitario (USD)' : 'Unit Cost (USD)'}</th>
+                                <th>${isSpanish ? 'Costo Total (USD)' : 'Total Cost (USD)'}</th>
+                                <th>${isSpanish ? 'Estándar Utilizado' : 'Standard Used'}</th>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Hospitales' : 'Hospitals'}</td>
+                                <td>${hospitals}</td>
+                                <td>$${unitCosts.hospital.toLocaleString()}</td>
+                                <td>$${hospitalCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 50,000 habitantes' : '1 per 50,000 inhabitants'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Centros de Salud' : 'Health Centers'}</td>
+                                <td>${healthCenters}</td>
+                                <td>$${unitCosts.healthCenter.toLocaleString()}</td>
+                                <td>$${healthCenterCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 10,000 habitantes' : '1 per 10,000 inhabitants'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Escuelas Primarias' : 'Primary Schools'}</td>
+                                <td>${primarySchools}</td>
+                                <td>$${unitCosts.primarySchool.toLocaleString()}</td>
+                                <td>$${primarySchoolCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 1,000 estudiantes' : '1 per 1,000 students'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Escuelas Secundarias' : 'Secondary Schools'}</td>
+                                <td>${secondarySchools}</td>
+                                <td>$${unitCosts.secondarySchool.toLocaleString()}</td>
+                                <td>$${secondarySchoolCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 1,500 estudiantes' : '1 per 1,500 students'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Centros de Formación Profesional' : 'Vocational Training Centers'}</td>
+                                <td>${trainingCenters}</td>
+                                <td>$${unitCosts.trainingCenter.toLocaleString()}</td>
+                                <td>$${trainingCenterCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 20,000 en edad laboral' : '1 per 20,000 working age'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Centros Deportivos' : 'Sports Centers'}</td>
+                                <td>${sportsCenters}</td>
+                                <td>$${unitCosts.sportsCenter.toLocaleString()}</td>
+                                <td>$${sportsCenterCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 10,000 habitantes' : '1 per 10,000 inhabitants'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Viviendas Sociales' : 'Social Housing'}</td>
+                                <td>${socialHousing.toLocaleString()}</td>
+                                <td>$${unitCosts.socialHousing.toLocaleString()}</td>
+                                <td>$${socialHousingCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por familia' : '1 per family'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Bibliotecas' : 'Libraries'}</td>
+                                <td>${libraries}</td>
+                                <td>$${unitCosts.library.toLocaleString()}</td>
+                                <td>$${libraryCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 15,000 habitantes' : '1 per 15,000 inhabitants'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Carreteras' : 'Roads'}</td>
+                                <td>${roadKm.toLocaleString()} km</td>
+                                <td>$${unitCosts.road.toLocaleString()}/km</td>
+                                <td>$${roadCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 km por cada 2 km²' : '1 km per 2 km²'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Transporte Público' : 'Public Transport'}</td>
+                                <td>${publicTransportKm.toLocaleString()} km</td>
+                                <td>$${unitCosts.publicTransport.toLocaleString()}/km</td>
+                                <td>$${publicTransportCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 km por cada 1,000 habitantes urbanos' : '1 km per 1,000 urban inhabitants'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Mercados Municipales' : 'Municipal Markets'}</td>
+                                <td>${municipalMarkets}</td>
+                                <td>$${unitCosts.municipalMarket.toLocaleString()}</td>
+                                <td>$${municipalMarketCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 15,000 habitantes' : '1 per 15,000 inhabitants'}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Albergues Turísticos' : 'Tourist Hostels'}</td>
+                                <td>${touristHostels}</td>
+                                <td>$${unitCosts.touristHostel.toLocaleString()}</td>
+                                <td>$${touristHostelCost.toLocaleString()}</td>
+                                <td>${isSpanish ? '1 por cada 10,000 habitantes' : '1 per 10,000 inhabitants'}</td>
+                            </tr>
+                            <tr style="background-color: #e8f4fd; font-weight: bold;">
+                                <td>${isSpanish ? 'TOTAL' : 'TOTAL'}</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>$${totalCost.toLocaleString()}</td>
+                                <td>-</td>
+                            </tr>
+                        </table>
+                    `;
+                    
+                    infraSummary.innerHTML = summaryHTML;
+                    
+                    // Actualizar gráficos
+                    updateInfrastructureCharts(
+                        hospitals, healthCenters, primarySchools, secondarySchools, 
+                        trainingCenters, sportsCenters, socialHousing, libraries, 
+                        roadKm, publicTransportKm, municipalMarkets, touristHostels,
+                        hospitalCost, healthCenterCost, primarySchoolCost, secondarySchoolCost,
+                        trainingCenterCost, sportsCenterCost, socialHousingCost, libraryCost,
+                        roadCost, publicTransportCost, municipalMarketCost, touristHostelCost, totalCost, isSpanish
+                    );
+                }
+                
+                function updateInfrastructureCharts(
+                    hospitals, healthCenters, primarySchools, secondarySchools, 
+                    trainingCenters, sportsCenters, socialHousing, libraries, 
+                    roadKm, publicTransportKm, municipalMarkets, touristHostels,
+                    hospitalCost, healthCenterCost, primarySchoolCost, secondarySchoolCost,
+                    trainingCenterCost, sportsCenterCost, socialHousingCost, libraryCost,
+                    roadCost, publicTransportCost, municipalMarketCost, touristHostelCost, totalCost, isSpanish
+                ) {
+                    // Gráfico de unidades
+                    const ctxUnits = document.getElementById('infraChartUnits').getContext('2d');
+                    
+                    // Destruir el gráfico anterior si existe
+                    if (infraChartUnitsInstance) {
+                        infraChartUnitsInstance.destroy();
+                    }
+                    
+                    infraChartUnitsInstance = new Chart(ctxUnits, {
+                        type: 'bar',
+                        data: {
+                            labels: [
+                                isSpanish ? 'Hospitales' : 'Hospitals',
+                                isSpanish ? 'Centros de Salud' : 'Health Centers',
+                                isSpanish ? 'Escuelas Primarias' : 'Primary Schools',
+                                isSpanish ? 'Escuelas Secundarias' : 'Secondary Schools',
+                                isSpanish ? 'Centros Formación' : 'Training Centers',
+                                isSpanish ? 'Centros Deportivos' : 'Sports Centers',
+                                isSpanish ? 'Bibliotecas' : 'Libraries',
+                                isSpanish ? 'Mercados' : 'Markets',
+                                isSpanish ? 'Albergues' : 'Hostels'
+                            ],
+                            datasets: [{
+                                label: isSpanish ? 'Unidades Requeridas' : 'Required Units',
+                                data: [
+                                    hospitals, healthCenters, primarySchools, secondarySchools, 
+                                    trainingCenters, sportsCenters, libraries, 
+                                    municipalMarkets, touristHostels
+                                ],
+                                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: isSpanish ? 'Unidades' : 'Units'
+                                    }
+                                }
+                            },
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: isSpanish ? 'Infraestructura Social Requerida (Unidades)' : 'Required Social Infrastructure (Units)'
+                                }
+                            }
+                        }
+                    });
+                    
+                    // Gráfico de costos
+                    const ctxCosts = document.getElementById('infraChartCosts').getContext('2d');
+                    
+                    // Destruir el gráfico anterior si existe
+                    if (infraChartCostsInstance) {
+                        infraChartCostsInstance.destroy();
+                    }
+                    
+                    infraChartCostsInstance = new Chart(ctxCosts, {
+                        type: 'bar',
+                        data: {
+                            labels: [
+                                isSpanish ? 'Hospitales' : 'Hospitals',
+                                isSpanish ? 'Centros de Salud' : 'Health Centers',
+                                isSpanish ? 'Escuelas Primarias' : 'Primary Schools',
+                                isSpanish ? 'Escuelas Secundarias' : 'Secondary Schools',
+                                isSpanish ? 'Centros Formación' : 'Training Centers',
+                                isSpanish ? 'Centros Deportivos' : 'Sports Centers',
+                                isSpanish ? 'Viviendas Sociales' : 'Social Housing',
+                                isSpanish ? 'Bibliotecas' : 'Libraries',
+                                isSpanish ? 'Carreteras' : 'Roads',
+                                isSpanish ? 'Transporte Público' : 'Public Transport',
+                                isSpanish ? 'Mercados' : 'Markets',
+                                isSpanish ? 'Albergues' : 'Hostels'
+                            ],
+                            datasets: [{
+                                label: isSpanish ? 'Costo (USD)' : 'Cost (USD)',
+                                data: [
+                                    hospitalCost, healthCenterCost, primarySchoolCost, secondarySchoolCost,
+                                    trainingCenterCost, sportsCenterCost, socialHousingCost, libraryCost,
+                                    roadCost, publicTransportCost, municipalMarketCost, touristHostelCost
+                                ],
+                                backgroundColor: [
+                                    'rgba(255, 99, 132, 0.7)',
+                                    'rgba(255, 159, 64, 0.7)',
+                                    'rgba(255, 205, 86, 0.7)',
+                                    'rgba(75, 192, 192, 0.7)',
+                                    'rgba(54, 162, 235, 0.7)',
+                                    'rgba(153, 102, 255, 0.7)',
+                                    'rgba(201, 203, 207, 0.7)',
+                                    'rgba(255, 99, 255, 0.7)',
+                                    'rgba(99, 255, 132, 0.7)',
+                                    'rgba(99, 132, 255, 0.7)',
+                                    'rgba(255, 206, 86, 0.7)',
+                                    'rgba(75, 192, 192, 0.7)'
+                                ],
+                                borderColor: [
+                                    'rgba(255, 99, 132, 1)',
+                                    'rgba(255, 159, 64, 1)',
+                                    'rgba(255, 205, 86, 1)',
+                                    'rgba(75, 192, 192, 1)',
+                                    'rgba(54, 162, 235, 1)',
+                                    'rgba(153, 102, 255, 1)',
+                                    'rgba(201, 203, 207, 1)',
+                                    'rgba(255, 99, 255, 1)',
+                                    'rgba(99, 255, 132, 1)',
+                                    'rgba(99, 132, 255, 1)',
+                                    'rgba(255, 206, 86, 1)',
+                                    'rgba(75, 192, 192, 1)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'USD'
+                                    },
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + value.toLocaleString();
+                                        }
+                                    }
+                                }
+                            },
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: isSpanish ? 'Costo de Infraestructura Social (USD)' : 'Social Infrastructure Cost (USD)'
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return isSpanish ? 
+                                                `Costo: $${context.raw.toLocaleString()}` : 
+                                                `Cost: $${context.raw.toLocaleString()}`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+            
+            // Función para inicializar la sección de rentabilidad de recursos
+            function initResourceProfitabilitySection() {
+                const calculateProfitBtn = document.getElementById('calculate-profit');
+                const resourceGrid = document.getElementById('resource-grid');
+                const resourceSummary = document.getElementById('resource-summary');
+                const totalProfitDiv = document.getElementById('total-profit');
+                const totalProfitAmount = document.getElementById('total-profit-amount');
+                const paybackPeriodDiv = document.getElementById('payback-period');
+                const paybackPeriodAmount = document.getElementById('payback-period-amount');
+                
+                let resourceChartInstance = null;
+                
+                // Evento para el botón de calcular rentabilidad
+                calculateProfitBtn.addEventListener('click', calculateResourceProfitability);
+                
+                function calculateResourceProfitability() {
+                    // Obtener valores de los inputs
+                    const energyPrice = parseFloat(document.getElementById('energy-price').value);
+                    const waterPrice = parseFloat(document.getElementById('water-price').value);
+                    
+                    const olmosEnergy = parseFloat(document.getElementById('olmos-energy').value);
+                    const olmosWater = parseFloat(document.getElementById('olmos-water').value);
+                    
+                    const poechosEnergy = parseFloat(document.getElementById('poechos-energy').value);
+                    const poechosWater = parseFloat(document.getElementById('poechos-water').value);
+                    
+                    const pampasEnergy = parseFloat(document.getElementById('pampas-energy').value);
+                    const pampasWater = parseFloat(document.getElementById('pampas-water').value);
+                    
+                    const operatingCost = parseFloat(document.getElementById('operating-cost').value) / 100;
+                    const maintenanceCost = parseFloat(document.getElementById('maintenance-cost').value) / 100;
+                    
+                    // Calcular ingresos por energía (convertir GWh a MWh)
+                    const olmosEnergyRevenue = olmosEnergy * 1000 * energyPrice;
+                    const poechosEnergyRevenue = poechosEnergy * 1000 * energyPrice;
+                    const pampasEnergyRevenue = pampasEnergy * 1000 * energyPrice;
+                    const totalEnergyRevenue = olmosEnergyRevenue + poechosEnergyRevenue + pampasEnergyRevenue;
+                    
+                    // Calcular ingresos por agua (convertir millones de m³ a m³)
+                    const olmosWaterRevenue = olmosWater * 1000000 * waterPrice;
+                    const poechosWaterRevenue = poechosWater * 1000000 * waterPrice;
+                    const pampasWaterRevenue = pampasWater * 1000000 * waterPrice;
+                    const totalWaterRevenue = olmosWaterRevenue + poechosWaterRevenue + pampasWaterRevenue;
+                    
+                    // Calcular ingresos totales
+                    const totalRevenue = totalEnergyRevenue + totalWaterRevenue;
+                    
+                    // Calcular costos operativos y de mantenimiento
+                    const totalOperatingCost = totalRevenue * operatingCost;
+                    const totalMaintenanceCost = totalRevenue * maintenanceCost;
+                    const totalCosts = totalOperatingCost + totalMaintenanceCost;
+                    
+                    // Calcular rentabilidad neta
+                    const netProfit = totalRevenue - totalCosts;
+                    
+                    // Calcular rentabilidad por proyecto
+                    const olmosRevenue = olmosEnergyRevenue + olmosWaterRevenue;
+                    const olmosCosts = olmosRevenue * (operatingCost + maintenanceCost);
+                    const olmosProfit = olmosRevenue - olmosCosts;
+                    
+                    const poechosRevenue = poechosEnergyRevenue + poechosWaterRevenue;
+                    const poechosCosts = poechosRevenue * (operatingCost + maintenanceCost);
+                    const poechosProfit = poechosRevenue - poechosCosts;
+                    
+                    const pampasRevenue = pampasEnergyRevenue + pampasWaterRevenue;
+                    const pampasCosts = pampasRevenue * (operatingCost + maintenanceCost);
+                    const pampasProfit = pampasRevenue - pampasCosts;
+                    
+                    // Calcular período de recuperación de inversión
+                    const totalInvestment = 16134; // millones de USD
+                    const paybackPeriod = totalInvestment * 1000000 / netProfit; // en años
+                    
+                    // Generar tarjetas de recursos
+                    const isSpanish = !document.getElementById('spanish-content').classList.contains('hidden');
+                    
+                    let resourceCardsHTML = `
+                        <div class="resource-card">
+                            <div class="icon">⚡</div>
+                            <h3>${isSpanish ? 'Energía Eléctrica' : 'Electricity'}</h3>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Precio:' : 'Price:'}</span>
+                                <span class="value">$${energyPrice.toFixed(2)}/MWh</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Generación Total:' : 'Total Generation:'}</span>
+                                <span class="value">${(olmosEnergy + poechosEnergy + pampasEnergy).toLocaleString()} GWh</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Ingresos:' : 'Revenue:'}</span>
+                                <span class="value">$${totalEnergyRevenue.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-profit">
+                                ${isSpanish ? 'Rentabilidad Neta:' : 'Net Profit:'} $${(totalEnergyRevenue * (1 - operatingCost - maintenanceCost)).toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="icon">💧</div>
+                            <h3>${isSpanish ? 'Agua' : 'Water'}</h3>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Precio:' : 'Price:'}</span>
+                                <span class="value">$${waterPrice.toFixed(2)}/m³</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Volumen Total:' : 'Total Volume:'}</span>
+                                <span class="value">${(olmosWater + poechosWater + pampasWater).toLocaleString()} millones m³</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Ingresos:' : 'Revenue:'}</span>
+                                <span class="value">$${totalWaterRevenue.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-profit">
+                                ${isSpanish ? 'Rentabilidad Neta:' : 'Net Profit:'} $${(totalWaterRevenue * (1 - operatingCost - maintenanceCost)).toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="icon">🏗️</div>
+                            <h3>${isSpanish ? 'Proyecto Olmos' : 'Olmos Project'}</h3>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Energía:' : 'Energy:'}</span>
+                                <span class="value">${olmosEnergy.toLocaleString()} GWh</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Agua:' : 'Water:'}</span>
+                                <span class="value">${olmosWater.toLocaleString()} millones m³</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Ingresos:' : 'Revenue:'}</span>
+                                <span class="value">$${olmosRevenue.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-profit">
+                                ${isSpanish ? 'Rentabilidad Neta:' : 'Net Profit:'} $${olmosProfit.toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="icon">🏗️</div>
+                            <h3>${isSpanish ? 'Proyecto Poechos' : 'Poechos Project'}</h3>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Energía:' : 'Energy:'}</span>
+                                <span class="value">${poechosEnergy.toLocaleString()} GWh</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Agua:' : 'Water:'}</span>
+                                <span class="value">${poechosWater.toLocaleString()} millones m³</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Ingresos:' : 'Revenue:'}</span>
+                                <span class="value">$${poechosRevenue.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-profit">
+                                ${isSpanish ? 'Rentabilidad Neta:' : 'Net Profit:'} $${poechosProfit.toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="icon">🏗️</div>
+                            <h3>${isSpanish ? 'Proyecto Pampas' : 'Pampas Project'}</h3>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Energía:' : 'Energy:'}</span>
+                                <span class="value">${pampasEnergy.toLocaleString()} GWh</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Agua:' : 'Water:'}</span>
+                                <span class="value">${pampasWater.toLocaleString()} millones m³</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Ingresos:' : 'Revenue:'}</span>
+                                <span class="value">$${pampasRevenue.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-profit">
+                                ${isSpanish ? 'Rentabilidad Neta:' : 'Net Profit:'} $${pampasProfit.toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="icon">📊</div>
+                            <h3>${isSpanish ? 'Resumen Financiero' : 'Financial Summary'}</h3>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Ingresos Totales:' : 'Total Revenue:'}</span>
+                                <span class="value">$${totalRevenue.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Costos Operativos:' : 'Operating Costs:'}</span>
+                                <span class="value">$${totalOperatingCost.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Costos Mantenimiento:' : 'Maintenance Costs:'}</span>
+                                <span class="value">$${totalMaintenanceCost.toLocaleString()}</span>
+                            </div>
+                            <div class="resource-stat">
+                                <span class="label">${isSpanish ? 'Margen Neto:' : 'Net Margin:'}</span>
+                                <span class="value">${((netProfit / totalRevenue) * 100).toFixed(1)}%</span>
+                            </div>
+                            <div class="resource-profit">
+                                ${isSpanish ? 'Rentabilidad Neta:' : 'Net Profit:'} $${netProfit.toLocaleString()}
+                            </div>
+                        </div>
+                    `;
+                    
+                    resourceGrid.innerHTML = resourceCardsHTML;
+                    
+                    // Mostrar rentabilidad total
+                    totalProfitDiv.style.display = 'block';
+                    totalProfitAmount.textContent = `$${netProfit.toLocaleString()}`;
+                    
+                    // Mostrar período de recuperación
+                    paybackPeriodDiv.style.display = 'block';
+                    paybackPeriodAmount.textContent = `${paybackPeriod.toFixed(1)} ${isSpanish ? 'años' : 'years'}`;
+                    
+                    // Generar resumen de rentabilidad
+                    let summaryHTML = `
+                        <h3>${isSpanish ? 'Resumen de Rentabilidad por Recursos' : 'Resource Profitability Summary'}</h3>
+                        <p>${isSpanish ? 'Basado en los parámetros ingresados, se estima una rentabilidad neta anual de ' : 'Based on the entered parameters, an annual net profitability of '}
+                        <strong>$${netProfit.toLocaleString()}</strong> ${isSpanish ? 'con un margen de ' : 'with a margin of '}
+                        <strong>${((netProfit / totalRevenue) * 100).toFixed(1)}%</strong>.</p>
+                        
+                        <table class="resource-summary">
+                            <tr>
+                                <th>${isSpanish ? 'Concepto' : 'Concept'}</th>
+                                <th>${isSpanish ? 'Olmos' : 'Olmos'}</th>
+                                <th>${isSpanish ? 'Poechos' : 'Poechos'}</th>
+                                <th>${isSpanish ? 'Pampas' : 'Pampas'}</th>
+                                <th>${isSpanish ? 'Total' : 'Total'}</th>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Ingresos por Energía (USD)' : 'Energy Revenue (USD)'}</td>
+                                <td>$${olmosEnergyRevenue.toLocaleString()}</td>
+                                <td>$${poechosEnergyRevenue.toLocaleString()}</td>
+                                <td>$${pampasEnergyRevenue.toLocaleString()}</td>
+                                <td>$${totalEnergyRevenue.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Ingresos por Agua (USD)' : 'Water Revenue (USD)'}</td>
+                                <td>$${olmosWaterRevenue.toLocaleString()}</td>
+                                <td>$${poechosWaterRevenue.toLocaleString()}</td>
+                                <td>$${pampasWaterRevenue.toLocaleString()}</td>
+                                <td>$${totalWaterRevenue.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Ingresos Totales (USD)' : 'Total Revenue (USD)'}</td>
+                                <td>$${olmosRevenue.toLocaleString()}</td>
+                                <td>$${poechosRevenue.toLocaleString()}</td>
+                                <td>$${pampasRevenue.toLocaleString()}</td>
+                                <td>$${totalRevenue.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Costos Operativos (USD)' : 'Operating Costs (USD)'}</td>
+                                <td>$${(olmosRevenue * operatingCost).toLocaleString()}</td>
+                                <td>$${(poechosRevenue * operatingCost).toLocaleString()}</td>
+                                <td>$${(pampasRevenue * operatingCost).toLocaleString()}</td>
+                                <td>$${totalOperatingCost.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td>${isSpanish ? 'Costos Mantenimiento (USD)' : 'Maintenance Costs (USD)'}</td>
+                                <td>$${(olmosRevenue * maintenanceCost).toLocaleString()}</td>
+                                <td>$${(poechosRevenue * maintenanceCost).toLocaleString()}</td>
+                                <td>$${(pampasRevenue * maintenanceCost).toLocaleString()}</td>
+                                <td>$${totalMaintenanceCost.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>${isSpanish ? 'Rentabilidad Neta (USD)' : 'Net Profit (USD)'}</strong></td>
+                                <td><strong>$${olmosProfit.toLocaleString()}</strong></td>
+                                <td><strong>$${poechosProfit.toLocaleString()}</strong></td>
+                                <td><strong>$${pampasProfit.toLocaleString()}</strong></td>
+                                <td><strong>$${netProfit.toLocaleString()}</strong></td>
+                            </tr>
+                        </table>
+                        
+                        <div class="highlight">
+                            <p>${isSpanish ? 'El período de recuperación de la inversión total de $16,134 millones se estima en ' : 'The payback period for the total investment of $16,134 million is estimated at '}
+                            <strong>${paybackPeriod.toFixed(1)} ${isSpanish ? 'años' : 'years'}</strong>.</p>
+                        </div>
+                    `;
+                    
+                    resourceSummary.innerHTML = summaryHTML;
+                    
+                    // Actualizar gráfico
+                    updateResourceChart(
+                        olmosEnergyRevenue, olmosWaterRevenue, olmosProfit,
+                        poechosEnergyRevenue, poechosWaterRevenue, poechosProfit,
+                        pampasEnergyRevenue, pampasWaterRevenue, pampasProfit,
+                        totalEnergyRevenue, totalWaterRevenue, netProfit,
+                        isSpanish
+                    );
+                }
+                
+                function updateResourceChart(
+                    olmosEnergyRevenue, olmosWaterRevenue, olmosProfit,
+                    poechosEnergyRevenue, poechosWaterRevenue, poechosProfit,
+                    pampasEnergyRevenue, pampasWaterRevenue, pampasProfit,
+                    totalEnergyRevenue, totalWaterRevenue, netProfit,
+                    isSpanish
+                ) {
+                    const ctx = document.getElementById('resourceChart').getContext('2d');
+                    
+                    // Destruir el gráfico anterior si existe
+                    if (resourceChartInstance) {
+                        resourceChartInstance.destroy();
+                    }
+                    
+                    resourceChartInstance = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: [
+                                isSpanish ? 'Olmos - Energía' : 'Olmos - Energy',
+                                isSpanish ? 'Olmos - Agua' : 'Olmos - Water',
+                                isSpanish ? 'Poechos - Energía' : 'Poechos - Energy',
+                                isSpanish ? 'Poechos - Agua' : 'Poechos - Water',
+                                isSpanish ? 'Pampas - Energía' : 'Pampas - Energy',
+                                isSpanish ? 'Pampas - Agua' : 'Pampas - Water'
+                            ],
+                            datasets: [
+                                {
+                                    label: isSpanish ? 'Ingresos (USD)' : 'Revenue (USD)',
+                                    data: [
+                                        olmosEnergyRevenue,
+                                        olmosWaterRevenue,
+                                        poechosEnergyRevenue,
+                                        poechosWaterRevenue,
+                                        pampasEnergyRevenue,
+                                        pampasWaterRevenue
+                                    ],
+                                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                                    borderColor: 'rgba(54, 162, 235, 1)',
+                                    borderWidth: 1
+                                },
+                                {
+                                    label: isSpanish ? 'Rentabilidad Neta (USD)' : 'Net Profit (USD)',
+                                    data: [
+                                        olmosEnergyRevenue * 0.75, // Aproximación para visualización
+                                        olmosWaterRevenue * 0.75,
+                                        poechosEnergyRevenue * 0.75,
+                                        poechosWaterRevenue * 0.75,
+                                        pampasEnergyRevenue * 0.75,
+                                        pampasWaterRevenue * 0.75
+                                    ],
+                                    backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                                    borderColor: 'rgba(75, 192, 192, 1)',
+                                    borderWidth: 1
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'USD'
+                                    },
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + value.toLocaleString();
+                                        }
+                                    }
+                                }
+                            },
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: isSpanish ? 'Rentabilidad por Proyecto y Recurso' : 'Profitability by Project and Resource'
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            const label = context.dataset.label;
+                                            const value = '$' + context.raw.toLocaleString();
+                                            return `${label}: ${value}`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+            
+            // Inicializar la calculadora al cargar la página
+            initCalculator();
+            
+            // Inicializar la sección de cultivos al cargar la página
+            initCropsSection();
+            
+            // Inicializar la sección de infraestructura social al cargar la página
+            initInfrastructureSection();
+            
+            // Inicializar la sección de rentabilidad de recursos al cargar la página
+            initResourceProfitabilitySection();
+            
+            languageToggle.addEventListener('click', function() {
+                if (languageToggle.textContent === 'English') {
+                    // Cambiar a inglés
+                    spanishHeader.classList.add('hidden');
+                    englishHeader.classList.remove('hidden');
+                    spanishFooter.classList.add('hidden');
+                    englishFooter.classList.remove('hidden');
+                    
+                    spanishContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    englishContents.forEach(content => {
+                        content.classList.remove('hidden');
+                    });
+                    
+                    languageToggle.textContent = 'Español';
+                    document.getElementById('print-button').textContent = 'Print';
+                } else {
+                    // Cambiar a español
+                    spanishHeader.classList.remove('hidden');
+                    englishHeader.classList.add('hidden');
+                    spanishFooter.classList.remove('hidden');
+                    englishFooter.classList.add('hidden');
+                    
+                    spanishContents.forEach(content => {
+                        content.classList.remove('hidden');
+                    });
+                    
+                    englishContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    languageToggle.textContent = 'English';
+                    document.getElementById('print-button').textContent = 'Imprimir';
+                }
+                
+                // Re-inicializar la calculadora después de cambiar el idioma
+                initCalculator();
+                
+                // Re-inicializar la sección de cultivos después de cambiar el idioma
+                initCropsSection();
+                
+                // Re-inicializar la sección de infraestructura social después de cambiar el idioma
+                initInfrastructureSection();
+                
+                // Re-inicializar la sección de rentabilidad de recursos después de cambiar el idioma
+                initResourceProfitabilitySection();
+            });
+        });
+    </script>
+</body>
+</html>
